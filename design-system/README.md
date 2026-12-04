@@ -11,6 +11,7 @@ The local copy of the Call Loop design system, synced read-only from Figma, plus
 | 05 | [Twilio integration](prototypes/twilio.md) | Connect Twilio and choose numbers in one flow, Call Loop vs Twilio number sources |
 | 08 | [Twilio Messaging Service](prototypes/twilio-messaging-service.md) | Required Messaging Service selector when buying a number through Twilio (CWR-4778) |
 | 09 | [New pricing](prototypes/new-pricing.md) | Keep-your-pricing announcement, Upgrade plan on the new plan lines, Buy credits packs per plan (CWR-4775) |
+| 14 | [Annual bonus credits](prototypes/annual-bonus.md) | Upcoming change: annual = 12× monthly + 20% bonus credits in Upgrade plan; Option A keeps current price vs Option B bonus offer replaces it (CWR-4846) |
 
 Files:
 
