@@ -15,7 +15,7 @@ Unlike the other prototypes, this one is built on the **Broadcast Design System*
 | Announcement: Compare annual plans | Compare annual plans | Upgrade-style slider with only today's annual plans at the customer's tier or higher (500 and up), Custom card, Back |
 | Announcement: Payment | Keep my current pricing, or Continue in Compare | Upgrade plan's payment step: Annually with "Save $X vs new price", card, Auto-recharge, Details with Locked until (today + 1 year) |
 | Announcement: done, banner | Switch to Annual…; Remind me later or × | Banner stays until the customer chooses |
-| Upgrade plan | `#upgrade` | 12 slider stops 500–100K, monthly/annual, Pay As You Go ($49/yr + 9¢), Custom card. Old-price customers get a "Keep my pricing" alert and no Current tag |
+| Upgrade plan | `#upgrade` | 10 slider stops 500–50K, monthly/annual, Pay As You Go ($49/yr + 9¢), Custom card. Old-price customers get a "Keep my pricing" alert and no Current tag |
 | Buy credits | `#buy-credits`, "Preview as plan" select | Packs up to the plan's max with prices; bigger packs up to 10,000 show "Upgrade plan" (10,000 = Custom only) |
 | Credit packs per plan | `#packs` | Today vs new prices with unchanged boundary rows vs proposed max pack |
 
@@ -33,5 +33,5 @@ Broadcast DS: Modal (`l` 800, `m` 528, `s` 280 with `steps`), Slider, Select, Al
 
 ## Open questions
 
-- Pack allowances (CWR-4788): billing picks `billing_credit_price_boundary` by plan price; with the new prices and today's rows the 500 plan gets 1,000, 7.5K gets 5,000 and 75K/100K annual find no row. Proposed: even graduation (500/1K → 500, 2.5K/5K → 1,000, 7.5K/10K → 2,500, 15K–25K → 5,000, 50K–100K → 7,500), rows by monthly price (annual ÷ 12), max upgrade 10,000 on every row, 10,000 buyable on Custom only.
-- Custom card copy: "More than 100,000 credits / mo" now that 100K is a standard plan.
+- Pack allowances (CWR-4788): billing picks `billing_credit_price_boundary` by plan price; with the new prices and today's rows the 500 plan gets 1,000 and 7.5K gets 5,000. Proposed: even graduation (500/1K → 500, 2.5K/5K → 1,000, 7.5K/10K → 2,500, 15K–25K → 5,000, 50K → 7,500), rows by monthly price (annual ÷ 12), max upgrade 10,000 on every row, 10,000 buyable on Custom only.
+- 75K and 100K plans (and their annual plans) were refused and removed from the designs on 2026-12-04; the Custom card reads "More than 50,000 credits / mo".
