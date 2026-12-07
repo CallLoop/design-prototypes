@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flow 3 · Settings › Billing &amp; Usage — add a backup card</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/broadcast/tokens.css">
+<link rel="stylesheet" href="ds/broadcast/components/bundle.css">
+<script src="ds/broadcast/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 2608px; height: 1312px; overflow: hidden; background: #ECEEF1; font-family: var(--font-sans); color: var(--text-main)">
+<div style="position: absolute; left: 64px; top: 40px; font-size: 24px; line-height: 32px; font-weight: 700">Flow 3 · Settings › Billing &amp; Usage — add a backup card</div>
+<div style="position: absolute; left: 64px; top: 76px; font-size: 14px; line-height: 20px; color: #45506A; white-space: nowrap">Always available in Billing: a “No backup card” row under the cards. One card opens the modal; a spare card on file is one click.</div>
+<div style="position: absolute; left: 64px; top: 168px; width: 720px; height: 480px; overflow: hidden; border-radius: 6px; background: #FFFFFF; box-shadow: 0 0 0 1px #D3D9E1, 0 8px 24px rgba(20,22,26,.08)"><div style="width: 1440px; height: 960px; transform: scale(0.5); transform-origin: 0 0"><dc-import name="BackupApp" start="billing" cards="one" preset="{{ p1 }}" mark="nudge" hint-size="1440px,960px"></dc-import></div></div>
+<div style="position: absolute; left: 944px; top: 168px; width: 720px; height: 480px; overflow: hidden; border-radius: 6px; background: #FFFFFF; box-shadow: 0 0 0 1px #D3D9E1, 0 8px 24px rgba(20,22,26,.08)"><div style="width: 1440px; height: 960px; transform: scale(0.5); transform-origin: 0 0"><dc-import name="BackupApp" start="billing" cards="one" preset="{{ p2 }}" mark="modalSave" hint-size="1440px,960px"></dc-import></div></div>
+<div style="position: absolute; left: 1824px; top: 168px; width: 720px; height: 480px; overflow: hidden; border-radius: 6px; background: #FFFFFF; box-shadow: 0 0 0 1px #D3D9E1, 0 8px 24px rgba(20,22,26,.08)"><div style="width: 1440px; height: 960px; transform: scale(0.5); transform-origin: 0 0"><dc-import name="BackupApp" start="billing" cards="one" preset="{{ p3 }}" mark="" hint-size="1440px,960px"></dc-import></div></div>
+<div style="position: absolute; left: 64px; top: 768px; width: 720px; height: 480px; overflow: hidden; border-radius: 6px; background: #FFFFFF; box-shadow: 0 0 0 1px #D3D9E1, 0 8px 24px rgba(20,22,26,.08)"><div style="width: 1440px; height: 960px; transform: scale(0.5); transform-origin: 0 0"><dc-import name="BackupApp" start="billing" cards="two" preset="{{ p4 }}" mark="nudge" hint-size="1440px,960px"></dc-import></div></div>
+<div style="position: absolute; left: 944px; top: 768px; width: 720px; height: 480px; overflow: hidden; border-radius: 6px; background: #FFFFFF; box-shadow: 0 0 0 1px #D3D9E1, 0 8px 24px rgba(20,22,26,.08)"><div style="width: 1440px; height: 960px; transform: scale(0.5); transform-origin: 0 0"><dc-import name="BackupApp" start="billing" cards="two" preset="{{ p5 }}" mark="" hint-size="1440px,960px"></dc-import></div></div>
+<div style="position: absolute; left: 64px; top: 136px; width: 720px; font-size: 15px; line-height: 20px; font-weight: 600; color: #14161A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">1 · Billing &amp; Usage — no backup card</div>
+<div style="position: absolute; left: 944px; top: 136px; width: 720px; font-size: 15px; line-height: 20px; font-weight: 600; color: #14161A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">2 · Add a backup card</div>
+<div style="position: absolute; left: 1824px; top: 136px; width: 720px; font-size: 15px; line-height: 20px; font-weight: 600; color: #14161A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">3 · Saved — Amex is Backup</div>
+<div style="position: absolute; left: 64px; top: 104px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B6370">One card on file</div>
+<div style="position: absolute; left: 64px; top: 736px; width: 720px; font-size: 15px; line-height: 20px; font-weight: 600; color: #14161A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">1 · Billing &amp; Usage — spare card, no backup</div>
+<div style="position: absolute; left: 944px; top: 736px; width: 720px; font-size: 15px; line-height: 20px; font-weight: 600; color: #14161A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">2 · Saved — Mastercard is Backup</div>
+<div style="position: absolute; left: 64px; top: 704px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B6370">Two cards on file</div>
+<div style="position: absolute; left: 796px; top: 364px; width: 136px; height: 36px; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Add backup card</div>
+<svg role="img" aria-label="Clicked “Add backup card”, leads to the next screen" width="136" height="12" viewBox="0 0 136 12" style="position: absolute; left: 796px; top: 402px; overflow: visible; fill: none; stroke: #14161A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 6 L 134 6"></path><path d="M 128 1 L 134 6 L 128 11"></path></svg>
+<div style="position: absolute; left: 1676px; top: 364px; width: 136px; height: 36px; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Save backup card</div>
+<svg role="img" aria-label="Clicked “Save backup card”, leads to the next screen" width="136" height="12" viewBox="0 0 136 12" style="position: absolute; left: 1676px; top: 402px; overflow: visible; fill: none; stroke: #14161A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 6 L 134 6"></path><path d="M 128 1 L 134 6 L 128 11"></path></svg>
+<div style="position: absolute; left: 796px; top: 964px; width: 136px; height: 36px; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Use Mastercard as backup</div>
+<svg role="img" aria-label="Clicked “Use Mastercard as backup”, leads to the next screen" width="136" height="12" viewBox="0 0 136 12" style="position: absolute; left: 796px; top: 1002px; overflow: visible; fill: none; stroke: #14161A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 6 L 134 6"></path><path d="M 128 1 L 134 6 L 128 11"></path></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2608,"height":1312}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      p1: {},
+      p2: {"modal": "backup"},
+      p3: {"backup": "amex", "amex": true, "toast": "Amex •••• 1005 is your backup card."},
+      p4: {},
+      p5: {"backup": "mc", "toast": "Mastercard •••• 5555 is your backup card."}
+    };
+  }
+}
+</script>
+</body>
+</html>

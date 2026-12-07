@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a backup card modal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/broadcast/tokens.css">
+<link rel="stylesheet" href="ds/broadcast/components/bundle.css">
+<script src="ds/broadcast/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2b5cff}a:hover{color:#1a4ef9}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 528px; font-family: var(--font-sans); color: var(--text-main)">
+  <x-import component-from-global-scope="Broadcast.Modal" size="m" title="Add a backup card" on-close="{{ close }}">
+    <p style="margin: -12px 0 0; font-size: 14px; line-height: 20px; color: var(--grey-1)">If <b style="font-weight: 600; color: var(--black)">Visa •••• 4242</b> is declined, we charge this card instead, so auto-recharge and your plan keep running.</p>
+
+    <sc-if value="{{ isHighVolume }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="Broadcast.Alert" tone="info-light" title="[Account manager name] · your account manager" style="width: 100%">You top up often, so one declined charge can pause a send halfway. A backup card takes a minute and keeps you covered.</x-import>
+    </sc-if>
+
+    <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="Broadcast.Alert" tone="error" title="This card was declined." style="width: 100%">Try another card.</x-import>
+    </sc-if>
+
+    <sc-if value="{{ hasOtherCards }}" hint-placeholder-val="{{ false }}">
+      <div role="radiogroup" aria-label="Choose a backup card" style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Choose a backup card</span>
+        <x-import component-from-global-scope="Broadcast.OptionCard" icon="{{ mcMark }}" title="Mastercard •••• 5555" description="Expires 08/28 · already on file" selected="{{ pickedExisting }}" on-click="{{ pickExisting }}"></x-import>
+        <x-import component-from-global-scope="Broadcast.OptionCard" icon="plus" title="Add a new card" selected="{{ pickedNew }}" on-click="{{ pickNew }}"></x-import>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showFields }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 12px">
+        <x-import component-from-global-scope="Broadcast.Input" label="Card number" placeholder="1234 1234 1234 1234" state="{{ numberState }}" hint="{{ numberHint }}" style="width: 100%"></x-import>
+        <x-import component-from-global-scope="Broadcast.Input" label="Expiry" placeholder="MM / YY" style="width: 100%"></x-import>
+      </div>
+      <div style="display: grid; grid-template-columns: 96px 120px; gap: 12px">
+        <x-import component-from-global-scope="Broadcast.Input" label="CVC" placeholder="CVC" style="width: 100%"></x-import>
+        <x-import component-from-global-scope="Broadcast.Input" label="ZIP" placeholder="ZIP" style="width: 100%"></x-import>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isHighVolume }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="Broadcast.Alert" tone="info" title="Prefer paying by bank?" link="Set up bank payment" icon="{{ no }}" style="width: 100%">Get 3% bonus credits on every recharge.</x-import>
+    </sc-if>
+
+    <p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--grey-1)">By saving, you allow Broadcast to charge this card when a payment on your primary card fails: auto-recharge, plan renewals and carrier fees. You can change or remove it anytime in Billing.</p>
+
+    <div style="display: flex; gap: 12px; margin-top: 16px">
+      <span style="display: inline-flex; border-radius: 10px; outline: {{ saveRing }}; outline-offset: 3px">
+        <x-import component-from-global-scope="Broadcast.Button" variant="primary" on-click="{{ save }}">{{ saveLabel }}</x-import>
+      </span>
+      <x-import component-from-global-scope="Broadcast.Button" variant="secondary" on-click="{{ close }}">Not now</x-import>
+    </div>
+  </x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["new","existing","highVolume","error"],"default":"new"},"onClose":{"editor":null},"onSave":{"editor":null},"mark":{"editor":null},"$preview":{"width":528,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const R = window.React;
+    const variant = this.props.variant ?? 'new';
+    const hasOtherCards = variant === 'existing';
+    const choice = st.choice || (hasOtherCards ? 'existing' : 'new');
+    const pickedExisting = hasOtherCards && choice === 'existing';
+    const isError = variant === 'error';
+    // Card-brand mark: the DS keeps the real Mastercard logo in its Cards asset group (not copied here), so this is a 32x20 stand-in.
+    const mcMark = R ? R.createElement('svg', { width: 32, height: 20, viewBox: '0 0 32 20', 'aria-hidden': 'true' },
+      R.createElement('rect', { x: 0.5, y: 0.5, width: 31, height: 19, rx: 3.5, fill: '#FFFFFF', stroke: '#E0E6EE' }),
+      R.createElement('circle', { cx: 13, cy: 10, r: 5.5, fill: '#EB001B' }),
+      R.createElement('circle', { cx: 19, cy: 10, r: 5.5, fill: '#F79E1B', fillOpacity: 0.9 })) : null;
+    return {
+      no: false,
+      mcMark,
+      isHighVolume: variant === 'highVolume',
+      isError,
+      hasOtherCards,
+      pickedExisting,
+      pickedNew: !pickedExisting,
+      showFields: !pickedExisting,
+      numberState: isError ? 'negative' : 'normal',
+      numberHint: isError ? 'Your card was declined' : '',
+      saveLabel: pickedExisting ? 'Use as backup' : 'Save backup card',
+      saveRing: this.props.mark === 'modalSave' ? '3px solid var(--orange-1)' : 'none',
+      pickExisting: () => this.setState({ choice: 'existing' }),
+      pickNew: () => this.setState({ choice: 'new' }),
+      close: () => {
+        this.setState({ choice: undefined });
+        if (typeof this.props.onClose === 'function') this.props.onClose();
+      },
+      save: () => {
+        const card = pickedExisting ? 'Mastercard •••• 5555' : 'Amex •••• 1005';
+        this.setState({ choice: undefined });
+        if (typeof this.props.onSave === 'function') this.props.onSave(card);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

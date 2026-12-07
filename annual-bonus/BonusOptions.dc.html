@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Annual bonus credits — price list, upcoming change, Option A vs Option B</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/broadcast/tokens.css">
+<link rel="stylesheet" href="ds/broadcast/components/bundle.css">
+<script src="ds/broadcast/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2b5cff}a:hover{color:#1a4ef9}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1100px; box-sizing: border-box; padding: 48px 64px; background: var(--white); font-family: var(--font-sans); color: var(--text-main); display: flex; flex-direction: column; gap: 28px">
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">CWR-4846 · follows CWR-4775 · from Chris's Dec 1 update to "2026 New Pricing Changes"</span>
+    <h1 style="margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -0.02em; font-weight: 600">Annual plans: 20% bonus credits instead of the annual discount</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--grey-1); max-width: 920px">Annual = 12 × the monthly price, and the plan comes with 20% more credits. It replaces 10 × monthly − $1 ("Get Two Months Free!"). Monthly prices don't change.</p>
+  </div>
+
+  <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg); overflow: hidden">
+    <div style="display: grid; grid-template-columns: 1.1fr 1fr 1.3fr 1.3fr 1.4fr 1.1fr; padding: 10px 16px; background: var(--grey-4); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--grey-1); text-align: right">
+      <span style="text-align: left">Credits / mo</span><span>Monthly</span><span>Annual now (10× − $1)</span><span>Annual bonus (12×)</span><span>Credits / year (+20%)</span><span>Annual ¢ / credit</span>
+    </div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr 1.3fr 1.3fr 1.4fr 1.1fr; padding: 8px 16px; border-top: 1px solid var(--grey-3); font-size: 14px; line-height: 20px; text-align: right; font-variant-numeric: tabular-nums">
+        <span style="text-align: left; font-weight: 500">{{r.c}}</span>
+        <span>{{r.mo}}</span>
+        <span style="color: var(--grey-1)">{{r.now}}</span>
+        <span style="font-weight: 600">{{r.yr}}</span>
+        <span>{{r.base}} <span style="color: var(--success-1); font-weight: 600">+ {{r.bonus}}</span> = {{r.total}}</span>
+        <span>{{r.pc}}</span>
+      </div>
+    </sc-for>
+  </div>
+  <span style="margin-top: -18px; font-size: 12px; line-height: 16px; color: var(--grey-1)">Extra credits stay at 1.15× the monthly plan's per-credit price.</span>
+
+  <div style="padding: 16px 20px; border-radius: var(--radius-lg); background: var(--grey-4); display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 18px">
+    <span style="font-size: 14px; font-weight: 600">Upcoming change, the same in both options</span>
+    <span>Upgrade plan: the Annually tab is 12× monthly with +20% credits. The "+20% credits" chip replaces "Get Two Months Free!", cards say "billed annually", credits show the bonus (500: 7,200 a year = 6,000 + 1,200), and the payment Details list the bonus.</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 170px repeat(2, minmax(0, 1fr)); border: 1px solid var(--grey-3); border-radius: var(--radius-lg); overflow: hidden; font-size: 13px; line-height: 18px">
+    <span style="padding: 10px 16px; background: var(--grey-4); font-size: 14px; font-weight: 600">Keep your current pricing</span>
+    <span style="padding: 10px 16px; background: var(--grey-4); font-size: 14px; font-weight: 600">Option A · customers can still keep their current price</span>
+    <span style="padding: 10px 16px; background: var(--grey-4); font-size: 14px; font-weight: 600">Option B · the bonus offer replaces keeping the current price</span>
+
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3); font-weight: 600">Upgrade plan alert</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">For old-price customers: links to "Keep my pricing".</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">For old-price customers: links to the bonus offer.</span>
+
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3); font-weight: 600">Keep your current pricing</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">Unchanged: customers can keep today's price for 12 months (left card, countdown to Dec 31). Only the new-price card's Annually tab shows the bonus plan.</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">Replaced by the bonus offer: current price until Dec 31 on the left, annual at the new price with 20% bonus credits on the right, with the free credits and what they're worth (500: 1,200 credits, worth $69.60). No way to keep today's price.</span>
+
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3); font-weight: 600">Existing annual customers</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">Renew now at today's price, or move to the bonus annual at renewal.</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">Offered the bonus annual now: it starts right after payment and the billing year restarts. Do nothing: bonus annual at renewal.</span>
+
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3); font-weight: 600">Stripe / backend</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">New 12× annual prices with 1.2× credit allowance. Old annual prices stay active for the lock-in.</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">New 12× annual prices. The lock-in offer returns the bonus annual price; old annual prices only until each subscription renews.</span>
+
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3); font-weight: 600">Watch out</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">Lock-in customers keep the cheaper deal, so less revenue from them.</span>
+    <span style="padding: 10px 16px; border-top: 1px solid var(--grey-3)">The Dec 1 notice already promised "keep today's price for 12 months". Customers who locked in already need a rule.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 18px">
+    <span style="font-size: 14px; font-weight: 600">Open questions</span>
+    <span>1. Bonus delivery: the doc says 20% more every month; the Dec 2 meeting said all credits upfront. The prototypes show the yearly total.</span>
+    <span>2. Annual plans sold since Dec 1 at 10× − $1: keep that price at renewal, or move to 12× with the bonus?</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const num = (n) => n.toLocaleString('en-US');
+    const P = [
+      [500, 29, 289], [1000, 49, 504], [2500, 119, 1189], [5000, 179, 1812], [7500, 259, 2589], [10000, 339, 3389],
+      [15000, 479, 4789], [20000, 599, 5989], [25000, 699, 6989], [50000, 1299, 12989]
+    ];
+    return {
+      rows: P.map(([c, mo, now]) => {
+        const yr = mo * 12, base = c * 12, bonus = base * 0.2, total = base + bonus;
+        return {
+          c: num(c), mo: '$' + num(mo), now: '$' + num(now), yr: '$' + num(yr),
+          base: num(base), bonus: num(bonus), total: num(total), pc: (yr / total * 100).toFixed(1) + '¢'
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

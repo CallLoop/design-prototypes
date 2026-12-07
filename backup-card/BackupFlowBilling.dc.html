@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flow 3 — add a backup card in Billing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/broadcast/tokens.css">
+<link rel="stylesheet" href="ds/broadcast/components/bundle.css">
+<script src="ds/broadcast/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 960px; font-family: var(--font-sans); color: var(--text-main)">
+<dc-import name="BackupApp" start="billing" cards="{{ cards }}" hint-size="1440px,960px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cards":{"editor":"enum","options":["one","two"],"default":"one"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cards: this.props.cards ?? 'one' };
+  }
+}
+</script>
+</body>
+</html>

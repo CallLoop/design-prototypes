@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annual bonus credits · Broadcast prototype</title>
+<link rel="stylesheet" href="ds/broadcast/tokens.css">
+<link rel="stylesheet" href="ds/broadcast/components/bundle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="ds/broadcast/components/bundle.js"></script>
+<script src="dc-lite.js"></script>
+<style>
+  html, body { margin: 0; background: #eef1f6; font-family: Inter, system-ui, sans-serif; color: #0b1b33; }
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+         padding: 10px 20px; background: #fff; box-shadow: 0 1px 0 #dde3ec; font-size: 13px; }
+  .bar a { color: #2b5cff; text-decoration: none; }
+  .bar .title { font-weight: 600; font-size: 14px; }
+  .bar .sp { flex: 1; }
+  .bar select, .bar button { font: inherit; padding: 4px 8px; border: 1px solid #cfd6e2; border-radius: 6px; background: #fff; color: inherit; }
+  .bar button[aria-pressed="true"] { background: #2b5cff; border-color: #2b5cff; color: #fff; }
+  .bar label { display: inline-flex; align-items: center; gap: 6px; color: #4a5668; }
+  .tweaks { display: inline-flex; flex-wrap: wrap; gap: 8px 14px; }
+  #stage { padding: 24px; }
+  .frame { position: relative; margin: 0 auto; background: #fff; box-shadow: 0 2px 12px rgba(11,27,51,.12); overflow: hidden; overflow: clip; }
+  .frame > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .home { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+  .home h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.02em; }
+  .home .sub { margin: 0 0 24px; color: #4a5668; font-size: 14px; }
+  .home h2 { margin: 32px 0 12px; font-size: 16px; }
+  .home ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .home li a { display: block; padding: 14px 16px; background: #fff; border: 1px solid #dde3ec; border-radius: 10px; color: inherit; text-decoration: none; }
+  .home li a:hover { border-color: #2b5cff; }
+  .home li b { display: block; font-weight: 600; font-size: 14px; }
+  .home li span { font-size: 12px; color: #4a5668; }
+  .note { white-space: pre-line; font-size: 13px; line-height: 20px; background: #fff; border: 1px solid #dde3ec; border-radius: 10px; padding: 14px 16px; }
+  .err { color: #c62828; padding: 24px; font-size: 14px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../">← All prototypes</a>
+  <a class="title" href="#">Annual bonus credits</a>
+  <select id="pick" aria-label="Screen"></select>
+  <span class="tweaks" id="tweaks"></span>
+  <span class="sp"></span>
+  <span>Zoom</span>
+  <button id="zFit" aria-pressed="true">Fit</button>
+  <button id="z100" aria-pressed="false">100%</button>
+</div>
+<div id="stage"></div>
+<script id="manifest" type="application/json">{
+ "num": "14",
+ "title": "Annual bonus credits",
+ "page": "annual-bonus",
+ "subtitle": "CWR-4846 · design sub-task CWR-4862 · draft for review, built on the Broadcast Design System",
+ "notes": [],
+ "boards": [
+  {
+   "name": "BonusOptions",
+   "title": "Annual bonus credits · price list, upcoming change, Option A vs Option B, open questions",
+   "w": 1280,
+   "h": 1100,
+   "interactive": false
+  },
+  {
+   "name": "Bonus1Upgrade",
+   "title": "Upcoming change · Upgrade plan · Annually = 12× monthly + 20% bonus credits (interactive)",
+   "w": 1280,
+   "h": 940,
+   "interactive": true
+  },
+  {
+   "name": "Bonus1Keep",
+   "title": "Option A · Keep your current pricing · today's flow, new-price card shows the bonus annual (interactive)",
+   "w": 1280,
+   "h": 940,
+   "interactive": true
+  },
+  {
+   "name": "Bonus2Upgrade",
+   "title": "Option B · Upgrade plan · alert points to the bonus offer (interactive)",
+   "w": 1280,
+   "h": 940,
+   "interactive": true
+  },
+  {
+   "name": "Bonus2Offer",
+   "title": "Option B · Price-change offer · current price vs annual + 20% bonus credits (interactive)",
+   "w": 1280,
+   "h": 940,
+   "interactive": true
+  }
+ ]
+}</script>
+<script>
+(function () {
+  var M = JSON.parse(document.getElementById('manifest').textContent);
+  var h = React.createElement;
+  var stage = document.getElementById('stage');
+  var pick = document.getElementById('pick');
+  var tweaksEl = document.getElementById('tweaks');
+  var root = null, fit = true, current = null;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  pick.innerHTML = '<option value="">Overview</option>' + M.boards.map(function (b) {
+    return '<option value="' + esc(b.name) + '">' + esc(b.title) + '</option>';
+  }).join('');
+  pick.onchange = function () { location.hash = pick.value ? '#' + pick.value : ''; };
+
+  function parseHash() {
+    var raw = decodeURIComponent(location.hash.slice(1));
+    var q = raw.indexOf('?');
+    var name = q < 0 ? raw : raw.slice(0, q), params = {};
+    if (q >= 0) raw.slice(q + 1).split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) params[p[0]] = p[1] === undefined ? '' : p[1]; });
+    return { name: name, params: params };
+  }
+
+  function unmount() { if (root) { root.unmount(); root = null; } }
+
+  function home() {
+    unmount(); current = null; tweaksEl.innerHTML = ''; pick.value = '';
+    var flows = M.boards.filter(function (b) { return b.interactive && !/^Component\b/.test(b.title); });
+    var other = M.boards.filter(function (b) { return flows.indexOf(b) < 0; });
+    var list = function (bs) { return '<ul>' + bs.map(function (b) {
+      return '<li><a href="#' + esc(b.name) + '"><b>' + esc(b.title) + '</b><span>' + esc(b.name) + ' · ' + b.w + '×' + b.h + '</span></a></li>';
+    }).join('') + '</ul>'; };
+    stage.innerHTML = '<div class="home"><h1>' + esc(M.title) + '</h1><p class="sub">' + esc(M.subtitle || '') + '</p>' +
+      (M.notes || []).map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') +
+      (flows.length ? '<h2>Clickable flows</h2>' + list(flows) : '') +
+      (other.length ? '<h2>Screens, storyboards and components</h2>' + list(other) : '') + '</div>';
+  }
+
+  function layout() {
+    if (!current) return;
+    var frame = stage.querySelector('.frame'), inner = frame && frame.firstChild;
+    if (!inner) return;
+    var s = fit ? Math.min(1, (stage.clientWidth - 48) / current.w) : 1;
+    frame.style.width = Math.round(current.w * s) + 'px';
+    frame.style.height = Math.round(current.h * s) + 'px';
+    inner.style.width = current.w + 'px';
+    inner.style.height = current.h + 'px';
+    inner.style.transform = s === 1 ? '' : 'scale(' + s + ')';
+  }
+
+  function renderTweaks(f, params, name) {
+    var keys = Object.keys(f.meta).filter(function (k) { var e = f.meta[k]; return k[0] !== '$' && e && (e.editor === 'enum' || e.editor === 'boolean'); });
+    tweaksEl.innerHTML = '';
+    keys.forEach(function (k) {
+      var e = f.meta[k], lab = document.createElement('label'), ctl;
+      lab.appendChild(document.createTextNode(k));
+      if (e.editor === 'enum') {
+        ctl = document.createElement('select');
+        (e.options || []).forEach(function (o) { var op = document.createElement('option'); op.value = op.textContent = o; ctl.appendChild(op); });
+        ctl.value = k in params ? params[k] : e['default'];
+      } else {
+        ctl = document.createElement('input'); ctl.type = 'checkbox';
+        ctl.checked = k in params ? params[k] === 'true' : !!e['default'];
+      }
+      ctl.onchange = function () {
+        params[k] = ctl.type === 'checkbox' ? String(ctl.checked) : ctl.value;
+        location.hash = '#' + name + '?' + Object.keys(params).map(function (p) { return p + '=' + encodeURIComponent(params[p]); }).join('&');
+      };
+      lab.appendChild(ctl); tweaksEl.appendChild(lab);
+    });
+  }
+
+  function show(name, params) {
+    var b = M.boards.filter(function (x) { return x.name === name; })[0];
+    if (!b) return;   // in-artboard anchor such as #details
+    pick.value = name;
+    DCLite.load(name).then(function (f) {
+      unmount();
+      current = b;
+      document.title = b.title + ' · ' + M.title;
+      stage.innerHTML = '<div class="frame"><div></div></div>';
+      var props = Object.assign({}, f.defaults);
+      Object.keys(params).forEach(function (k) {
+        var e = f.meta[k];
+        props[k] = e && e.editor === 'boolean' ? params[k] === 'true' : params[k];
+      });
+      renderTweaks(f, params, name);
+      root = ReactDOM.createRoot(stage.querySelector('.frame').firstChild);
+      root.render(h(f.Component, props));
+      layout();
+    }).catch(function (e) { unmount(); stage.innerHTML = '<div class="err">' + esc(e && e.stack || e) + '</div>'; });
+  }
+
+  function route() { var r = parseHash(); if (r.name) show(r.name, r.params); else home(); }
+
+  document.getElementById('zFit').onclick = function () { fit = true; this.setAttribute('aria-pressed', 'true'); document.getElementById('z100').setAttribute('aria-pressed', 'false'); layout(); };
+  document.getElementById('z100').onclick = function () { fit = false; this.setAttribute('aria-pressed', 'true'); document.getElementById('zFit').setAttribute('aria-pressed', 'false'); layout(); };
+  window.addEventListener('resize', layout);
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

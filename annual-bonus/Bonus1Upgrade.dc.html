@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upgrade plan — annual with 20% bonus credits</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/broadcast/tokens.css">
+<link rel="stylesheet" href="ds/broadcast/components/bundle.css">
+<script src="ds/broadcast/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2b5cff}a:hover{color:#1a4ef9}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1280px; height: 940px; position: relative; overflow: hidden; background: var(--white); font-family: var(--font-sans); color: var(--text-main); display: flex">
+
+  <nav aria-label="Main" style="width: 272px; flex: none; box-sizing: border-box; padding: 0 16px; box-shadow: inset -1px 0 0 var(--grey-3); display: flex; flex-direction: column; gap: 4px">
+    <div style="height: 76px; display: flex; align-items: center; gap: 12px; padding-left: 8px">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2b5cff"></rect><circle cx="14" cy="14" r="6" fill="none" stroke="#ffffff" stroke-width="3"></circle></svg>
+      <span style="font-size: 17px; line-height: 24px; font-weight: 600">Broadcast</span>
+    </div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+      <x-import component-from-global-scope="Broadcast.SidebarItem" label="{{n.label}}" icon="{{n.icon}}" active="{{n.active}}"></x-import>
+    </sc-for>
+  </nav>
+  <main style="flex: 1; min-width: 0; padding: 32px 64px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 40px; line-height: 48px; letter-spacing: -0.02em; font-weight: 600">Billing</h1>
+      <x-import component-from-global-scope="Broadcast.Button" variant="primary" on-click="{{openModal}}">Upgrade plan</x-import>
+    </div>
+    <sc-if value="{{isDoneShown}}" hint-placeholder-val="{{ false }}">
+      <section style="padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--grey-3); display: flex; flex-direction: column; gap: 8px; max-width: 420px">
+        <span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Current plan</span>
+        <span style="font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">{{plan.title}}</span>
+        <span style="font-size: 14px; line-height: 20px; color: var(--grey-1)">{{plan.totalLine}}</span>
+      </section>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; background: var(--overlay); display: flex; justify-content: center; align-items: flex-start; padding: 32px 16px 0; box-sizing: border-box">
+
+      <sc-if value="{{isChoose}}" hint-placeholder-val="{{ true }}">
+        <x-import component-from-global-scope="Broadcast.Modal" size="l" title="Upgrade plan" steps="{{steps}}" on-close="{{closeModal}}">
+          <sc-if value="{{showKeepAlert}}" hint-placeholder-val="{{ true }}">
+            <x-import component-from-global-scope="Broadcast.Alert" tone="info" title="You're on 500 credits at $25 / mo" link="{{alertLink}}" href="{{alertHref}}" style="width: 100%">{{alertText}}</x-import>
+          </sc-if>
+          <x-import component-from-global-scope="Broadcast.Slider" steps="{{ticks}}" value="{{idx}}" on-change="{{slide}}" disabled="{{isPayg}}" label="{{sliderLabel}}" right="{{paygBtn}}"></x-import>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+            <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
+              <sc-if value="{{notPayg}}" hint-placeholder-val="{{ true }}">
+                <div role="group" aria-label="Billing period" style="display: inline-flex; padding: 3px; border-radius: var(--radius-md); background: var(--grey-4); gap: 2px">
+                  <button aria-pressed="{{mPressed}}" onClick="{{pickMonthly}}" style="padding: 6px 12px; border: 0; border-radius: var(--radius-control); font-size: 14px; background: {{mBg}}; color: {{mFg}}; box-shadow: {{mSh}}; cursor: pointer">Monthly</button>
+                  <button aria-pressed="{{aPressed}}" onClick="{{pickAnnual}}" style="padding: 6px 12px; border: 0; border-radius: var(--radius-control); font-size: 14px; background: {{aBg}}; color: {{aFg}}; box-shadow: {{aSh}}; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">Annually <span style="font-size: 10px; font-weight: 600; color: var(--success-1); background: var(--success-3); padding: 1px 4px; border-radius: var(--radius-sm)">+20% credits</span></button>
+                </div>
+              </sc-if>
+              <sc-if value="{{isPayg}}" hint-placeholder-val="{{ false }}">
+                <span style="padding: 6px 0; font-size: 14px">Pay As You Go</span>
+              </sc-if>
+              <div style="margin-top: 32px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{card.price}}<span style="font-size: 16px; font-weight: 400; color: var(--grey-1)"> {{card.unit}}</span></div>
+              <div style="height: 16px; font-size: 12px; line-height: 16px; color: var(--grey-1)">{{card.billed}}</div>
+              <div style="margin-top: 16px; font-size: 16px; line-height: 20px">{{card.credits}}</div>
+              <sc-if value="{{card.isBonus}}" hint-placeholder-val="{{ false }}">
+                <div style="align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 4px">
+                  <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--success-1)">
+                    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    {{card.bonusLine}}
+                  </div>
+                  <div style="margin-top: 12px; align-self: stretch; padding: 10px 12px; border-radius: var(--radius-md); background: var(--success-3); display: flex; align-items: center; gap: 10px; text-align: left">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: var(--success-1)"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4 6-1.5S14 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+                    <div style="display: flex; flex-direction: column">
+                      <span style="font-size: 14px; line-height: 20px; font-weight: 600; color: var(--success-1)">{{card.bonus}} credits free</span>
+                      <span style="font-size: 12px; line-height: 16px; color: var(--text-main)">Worth {{card.worth}} at the monthly price</span>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{card.notBonus}}" hint-placeholder-val="{{ true }}">
+                <div style="font-size: 12px; line-height: 16px; color: var(--grey-1)">{{card.hint}}</div>
+              </sc-if>
+              <div style="align-self: stretch; display: flex; flex-direction: column; margin-top: 32px">
+                <x-import component-from-global-scope="Broadcast.Button" variant="primary" full-width="{{yes}}" disabled="{{isCurrent}}" on-click="{{goPayment}}">{{contLabel}}</x-import>
+              </div>
+            </div>
+
+            <sc-if value="{{notPayg}}" hint-placeholder-val="{{ true }}">
+              <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
+                <span style="padding: 6px 0; font-size: 14px">Custom</span>
+                <div style="margin-top: 32px; font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em">Custom plan for<br>advanced users</div>
+                <div style="margin-top: 16px; font-size: 16px; line-height: 20px">More than 50,000 credits / mo</div>
+                <div style="font-size: 12px; line-height: 16px; color: var(--grey-1)">As low as 1.5¢/credit</div>
+                <div style="align-self: stretch; display: flex; flex-direction: column; margin-top: auto; padding-top: 32px">
+                  <x-import component-from-global-scope="Broadcast.Button" variant="secondary" icon="chat" full-width="{{yes}}">Get in touch</x-import>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{isPayg}}" hint-placeholder-val="{{ false }}">
+              <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: 12px">
+                <span style="font-size: 14px; line-height: 20px; font-weight: 600">Limits</span>
+                <ul style="margin: 0; padding-left: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 14px; line-height: 20px">
+                  <li>Contacts: 1,000</li><li>Users: 1</li><li>Integrations: 1</li><li>Broadcasts: 3</li><li>Campaigns: 3</li><li>Triggers: 3</li><li>Keywords: 1</li><li>Web Forms: 1</li><li>Automations: 1</li>
+                </ul>
+                <div style="margin-top: auto"><x-import component-from-global-scope="Broadcast.Button" variant="soft" size="small" on-click="{{leavePayg}}">Back to Pro plans</x-import></div>
+              </div>
+            </sc-if>
+          </div>
+        </x-import>
+      </sc-if>
+
+      <sc-if value="{{isPayment}}" hint-placeholder-val="{{ false }}">
+        <x-import component-from-global-scope="Broadcast.Modal" size="l" title="Upgrade plan" steps="{{steps}}" on-close="{{closeModal}}">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 24px; align-items: start">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Billing</span>
+              <x-import component-from-global-scope="Broadcast.Modal.Group">
+                <div style="display: flex; flex-direction: column; gap: 12px">
+                  <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px">
+                    <x-import component-from-global-scope="Broadcast.Radio" bare="{{yes}}" checked="{{monthlyOn}}" name="b-period" on-change="{{pickMonthly}}"></x-import>
+                    <span style="flex: 1">Pay monthly</span>
+                    <span style="white-space: nowrap; font-variant-numeric: tabular-nums"><b style="font-weight: 600">{{plan.mo}}</b> / month</span>
+                  </div>
+                  <div style="height: 1px; background: var(--grey-3)"></div>
+                  <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px">
+                    <x-import component-from-global-scope="Broadcast.Radio" bare="{{yes}}" checked="{{annualOn}}" name="b-period" on-change="{{pickAnnual}}"></x-import>
+                    <span style="flex: 1">Pay annually</span>
+                    <x-import component-from-global-scope="Broadcast.Tag" tone="green">+{{plan.bonusYr}} bonus credits</x-import>
+                    <span style="white-space: nowrap; font-variant-numeric: tabular-nums"><b style="font-weight: 600">{{plan.mo}}</b> / month</span>
+                  </div>
+                </div>
+              </x-import>
+              <span style="margin-top: 24px; font-size: 14px; line-height: 20px; font-weight: 600">Payment method</span>
+              <x-import component-from-global-scope="Broadcast.Modal.Group">
+                <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px">
+                  <x-import component-from-global-scope="Broadcast.Radio" bare="{{yes}}" checked="{{yes}}" name="b-pm"></x-import>
+                  <span style="padding: 2px 6px; border-radius: var(--radius-sm); background: #1a1f71; color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: .5px">VISA</span>
+                  <span style="flex: 1">•••• 4242</span>
+                  <span style="font-size: 12px; color: var(--grey-1)">Primary</span>
+                </div>
+              </x-import>
+              <div><x-import component-from-global-scope="Broadcast.Button" variant="ghost" size="small" icon="plus">Add new card</x-import></div>
+              <x-import component-from-global-scope="Broadcast.Modal.Group">
+                <div style="display: flex; align-items: center; gap: 24px">
+                  <div style="flex: 1">
+                    <div style="font-size: 14px; line-height: 20px; font-weight: 600">Auto-recharge</div>
+                    <div style="margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--grey-1)">Buy credits automatically when your balance runs low.</div>
+                  </div>
+                  <x-import component-from-global-scope="Broadcast.Toggle" label="Auto-recharge"></x-import>
+                </div>
+              </x-import>
+            </div>
+            <div style="padding: 20px 16px; border-radius: var(--radius-xl); background: var(--grey-4); display: flex; flex-direction: column">
+              <span style="font-size: 16px; line-height: 20px; font-weight: 500">Details</span>
+              <div style="padding: 16px 0; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--grey-3); font-size: 14px; line-height: 20px">
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Plan</span><span style="text-align: right">{{plan.name}}</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Plan credits</span><span style="font-variant-numeric: tabular-nums">{{plan.base}}</span></div>
+                <sc-if value="{{annualOn}}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Bonus credits (20%)</span><span style="font-variant-numeric: tabular-nums; color: var(--success-1); font-weight: 600">+{{plan.bonusYr}}</span></div>
+                  <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Credits / year</span><span style="font-variant-numeric: tabular-nums">{{plan.totalYr}}</span></div>
+                </sc-if>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 600"><span>Total</span><span style="font-variant-numeric: tabular-nums">{{plan.total}}</span></div>
+              <span style="margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--grey-1); text-align: right">+ applicable taxes</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 16px">
+            <x-import component-from-global-scope="Broadcast.Button" variant="primary" on-click="{{pay}}">Pay {{plan.total}}</x-import>
+            <x-import component-from-global-scope="Broadcast.Button" variant="secondary" on-click="{{goChoose}}">Back</x-import>
+          </div>
+        </x-import>
+      </sc-if>
+
+      <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+        <div style="align-self: center; margin-top: -32px">
+          <x-import component-from-global-scope="Broadcast.Modal" size="s" tone="success" title="Your plan is upgraded">
+            <span>{{plan.title}}: {{plan.totalLine}}.</span>
+            <x-import component-from-global-scope="Broadcast.Button" variant="primary" full-width="{{yes}}" on-click="{{closeModal}}">Done</x-import>
+          </x-import>
+        </div>
+      </sc-if>
+
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"option":{"editor":"enum","options":["A","B"],"default":"A"},"oldPriceCustomer":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: true, step: 'choose', period: 'year', idx: 0, payg: false, done: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const R = window.React, B = window.Broadcast;
+    const icon = (name) => (R && B && B.Icon) ? R.createElement(B.Icon, { name }) : null;
+    const OPT = this.props.option ?? 'A';
+    const old = this.props.oldPriceCustomer ?? true;
+    // Bonus model (CWR-4846): annual = 12 x monthly, credits x 1.2. Monthly prices as live since Dec 1 (CWR-4775).
+    const P = [
+      { c: 500, mo: 29 }, { c: 1000, mo: 49 }, { c: 2500, mo: 119 }, { c: 5000, mo: 179 },
+      { c: 7500, mo: 259 }, { c: 10000, mo: 339 }, { c: 15000, mo: 479 }, { c: 20000, mo: 599 },
+      { c: 25000, mo: 699 }, { c: 50000, mo: 1299 }
+    ];
+    const short = (n) => n >= 1e6 ? (n / 1e6) + 'M' : n >= 1000 ? (n / 1000) + 'K' : String(n);
+    const num = (n) => n.toLocaleString('en-US');
+    const usdC = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const annual = s.period === 'year';
+    const p = P[s.idx];
+    const yr = p.mo * 12, baseYr = p.c * 12, bonusYr = baseYr * 0.2, totalYr = baseYr + bonusYr;
+    const isCurrent = !old && !s.payg && !annual && p.c === 500;
+    const on = { bg: 'var(--white)', fg: 'var(--black)', sh: 'var(--shadow-1)' };
+    const off = { bg: 'transparent', fg: 'var(--grey-1)', sh: 'none' };
+    const NAV = [['Broadcasts', 'broadcasts-20'], ['Campaigns', 'campaigns-20'], ['Contacts', 'contacts-20'], ['Inbox', 'chat-20'], ['Billing & usage', 'billing-usage-20'], ['Settings', 'settings-20']];
+    const next = new Date(); next.setFullYear(next.getFullYear() + (annual ? 1 : 0)); if (!annual) next.setMonth(next.getMonth() + 1);
+    const renew = next.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const card = s.payg
+      ? { price: '$49', unit: '/ year', billed: 'account fee, billed annually', credits: 'Buy credits as you need them', isBonus: false, notBonus: true, hint: '9¢ per credit' }
+      : annual
+        ? { price: '$' + num(p.mo), unit: '/ mo', billed: 'billed annually', credits: 'for ' + num(totalYr) + ' credits / year', isBonus: true, notBonus: false, bonusLine: num(baseYr) + ' + ' + num(bonusYr) + ' bonus credits', bonus: num(bonusYr), worth: usdC(Math.round(p.mo * 240) / 100) }
+        : { price: '$' + num(p.mo), unit: '/ mo', billed: 'billed monthly', credits: 'for ' + num(p.c) + ' credits / month', isBonus: false, notBonus: true, hint: 'Pay annually and get ' + num(bonusYr) + ' bonus credits a year' };
+    return {
+      yes: true,
+      nav: NAV.map(([l, i]) => ({ label: l, icon: icon(i), active: l === 'Billing & usage' })),
+      open: s.open,
+      isChoose: s.step === 'choose', isPayment: s.step === 'payment', isDone: s.step === 'done',
+      isDoneShown: s.done,
+      steps: { items: ['Choose Plan', 'Payment'], current: s.step === 'choose' ? 1 : 2 },
+      showKeepAlert: old,
+      alertText: OPT === 'B'
+        ? 'Changing plan moves you to the new prices. Annual plans come with 20% bonus credits.'
+        : 'Changing plan moves you to the new prices. To keep today’s price, switch to annual before Dec 31.',
+      alertLink: OPT === 'B' ? 'See your offer' : 'Keep my pricing',
+      alertHref: OPT === 'B' ? 'Bonus2Offer.dc.html' : 'Bonus1Keep.dc.html',
+      sliderLabel: 'How many messages will you send per ' + (annual ? 'year' : 'month') + '?',
+      paygBtn: (R && B) ? R.createElement(B.Button, { variant: 'ghost', size: 'xsmall', onClick: () => this.setState({ payg: true }) }, 'Pay As You Go') : 'Pay As You Go',
+      idx: s.idx,
+      ticks: P.map((t) => short(annual ? t.c * 12 : t.c)),
+      isPayg: s.payg, notPayg: !s.payg,
+      mPressed: annual ? 'false' : 'true', aPressed: annual ? 'true' : 'false',
+      mBg: annual ? off.bg : on.bg, mFg: annual ? off.fg : on.fg, mSh: annual ? off.sh : on.sh,
+      aBg: annual ? on.bg : off.bg, aFg: annual ? on.fg : off.fg, aSh: annual ? on.sh : off.sh,
+      card,
+      isCurrent,
+      contLabel: isCurrent ? 'Current' : 'Continue',
+      monthlyOn: !annual, annualOn: annual,
+      plan: {
+        mo: '$' + num(p.mo),
+        name: annual ? 'Annual ' + num(baseYr) : 'Monthly ' + num(p.c),
+        base: annual ? num(baseYr) + ' / year' : num(p.c) + ' / month',
+        bonusYr: num(bonusYr), totalYr: num(totalYr),
+        total: usdC(annual ? yr : p.mo),
+        title: annual ? 'Annual ' + num(baseYr) + ' + 20% bonus' : 'Monthly ' + num(p.c),
+        totalLine: annual ? num(totalYr) + ' credits a year for $' + num(yr) + ' / year, renews ' + renew : num(p.c) + ' credits a month for $' + num(p.mo) + ' / month, renews ' + renew
+      },
+      slide: (i) => this.setState({ idx: Number(i), payg: false }),
+      pickMonthly: () => this.setState({ period: 'month' }),
+      pickAnnual: () => this.setState({ period: 'year' }),
+      leavePayg: () => this.setState({ payg: false }),
+      goPayment: () => { if (!s.payg) this.setState({ step: 'payment' }); },
+      goChoose: () => this.setState({ step: 'choose' }),
+      pay: () => this.setState({ step: 'done', done: true }),
+      openModal: () => this.setState({ open: true, step: 'choose' }),
+      closeModal: () => this.setState({ open: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

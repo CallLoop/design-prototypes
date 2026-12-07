@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Price-change offer — Option B, current price vs annual with 20% bonus credits</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/broadcast/tokens.css">
+<link rel="stylesheet" href="ds/broadcast/components/bundle.css">
+<script src="ds/broadcast/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2b5cff}a:hover{color:#1a4ef9}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1280px; height: 940px; position: relative; overflow: hidden; background: var(--white); font-family: var(--font-sans); color: var(--text-main); display: flex">
+
+  <nav aria-label="Main" style="width: 272px; flex: none; box-sizing: border-box; padding: 0 16px; box-shadow: inset -1px 0 0 var(--grey-3); display: flex; flex-direction: column; gap: 4px">
+    <div style="height: 76px; display: flex; align-items: center; gap: 12px; padding-left: 8px">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2b5cff"></rect><circle cx="14" cy="14" r="6" fill="none" stroke="#ffffff" stroke-width="3"></circle></svg>
+      <span style="font-size: 17px; line-height: 24px; font-weight: 600">Broadcast</span>
+    </div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+      <x-import component-from-global-scope="Broadcast.SidebarItem" label="{{n.label}}" icon="{{n.icon}}" active="{{n.active}}"></x-import>
+    </sc-for>
+  </nav>
+
+  <main style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+    <sc-if value="{{showBanner}}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="Broadcast.Banner" tone="warning" action="See offer" on-action="{{reopen}}">Your price changes after Dec 31. Switch to annual and get 20% bonus credits. {{left}} left.</x-import>
+    </sc-if>
+    <div style="padding: 32px 64px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+        <h1 style="margin: 0; font-size: 40px; line-height: 48px; letter-spacing: -0.02em; font-weight: 600">Billing</h1>
+        <div style="display: flex; align-items: flex-end; gap: 12px">
+          <x-import component-from-global-scope="Broadcast.Select" label="Preview as customer on" options="{{planOpts}}" value="{{planKey}}" on-change="{{pickPlan}}" style="width: 280px"></x-import>
+          <x-import component-from-global-scope="Broadcast.Button" variant="secondary" on-click="{{reopen}}">Show modal</x-import>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+        <section style="padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--grey-3); display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Current plan</span>
+          <span style="font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">{{curPlan}}</span>
+          <span style="font-size: 14px; line-height: 20px; color: var(--grey-1)">{{curPrice}}</span>
+          <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+            <div><x-import component-from-global-scope="Broadcast.Tag" tone="green">+20% bonus credits until {{renewDate}}</x-import></div>
+          </sc-if>
+        </section>
+        <section style="padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--grey-3); display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Credits balance</span>
+          <span style="font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">1,284</span>
+          <span style="font-size: 14px; line-height: 20px; color: var(--grey-1)">Plan credits renew on Dec 14</span>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; background: var(--overlay); display: flex; justify-content: center; align-items: flex-start; padding: 32px 16px 0; box-sizing: border-box">
+
+      <sc-if value="{{isOffer}}" hint-placeholder-val="{{ true }}">
+        <x-import component-from-global-scope="Broadcast.Modal" size="l" title="{{title}}" on-close="{{later}}">
+          <sc-if value="{{retiring}}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="Broadcast.Alert" tone="warning" title="Your 250-credit plan is being retired" style="width: 100%">After Dec 31 you move to 500 credits at $29 / mo. Switch to annual and get 20% more credits at the new price.</x-import>
+          </sc-if>
+          <sc-if value="{{notRetiring}}" hint-placeholder-val="{{ true }}">
+            <x-import component-from-global-scope="Broadcast.Alert" tone="info" title="{{alert.title}}" style="width: 100%">{{alert.text}}</x-import>
+          </sc-if>
+          <sc-if value="{{isMonthly}}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 16px; border-radius: var(--radius-lg); background: var(--grey-4); display: flex; align-items: center; gap: 24px">
+              <div style="flex: 1; display: flex; align-items: center; gap: 12px">
+                <span style="width: 40px; height: 40px; flex: none; border-radius: var(--radius-md); background: var(--white); display: flex; align-items: center; justify-content: center; color: var(--grey-1)">
+                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M3 8.5h14M7 3v3M13 3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+                </span>
+                <div style="display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 14px; line-height: 20px; font-weight: 600">New pricing starts</span>
+                  <span style="font-size: 14px; line-height: 20px; color: var(--grey-1)">Dec 31, 2026 at 11:59 pm PST</span>
+                </div>
+              </div>
+              <div role="timer" aria-label="Time left until the new pricing starts" style="flex: none; display: grid; grid-template-columns: repeat(4, 64px); gap: 6px">
+                <div style="padding: 6px 0; border-radius: var(--radius-md); background: var(--white); display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 20px; line-height: 24px; font-weight: 600; color: var(--main); font-variant-numeric: tabular-nums">{{cd.d}}</span><span style="font-size: 10px; line-height: 12px; font-weight: 500; color: var(--grey-1)">days</span></div>
+                <div style="padding: 6px 0; border-radius: var(--radius-md); background: var(--white); display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 20px; line-height: 24px; font-weight: 600; color: var(--main); font-variant-numeric: tabular-nums">{{cd.h}}</span><span style="font-size: 10px; line-height: 12px; font-weight: 500; color: var(--grey-1)">hours</span></div>
+                <div style="padding: 6px 0; border-radius: var(--radius-md); background: var(--white); display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 20px; line-height: 24px; font-weight: 600; color: var(--main); font-variant-numeric: tabular-nums">{{cd.m}}</span><span style="font-size: 10px; line-height: 12px; font-weight: 500; color: var(--grey-1)">minutes</span></div>
+                <div style="padding: 6px 0; border-radius: var(--radius-md); background: var(--white); display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 20px; line-height: 24px; font-weight: 600; color: var(--main); font-variant-numeric: tabular-nums">{{cd.s}}</span><span style="font-size: 10px; line-height: 12px; font-weight: 500; color: var(--grey-1)">seconds</span></div>
+              </div>
+            </div>
+          </sc-if>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+            <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
+              <span style="padding: 6px 0; font-size: 14px; line-height: 20px">{{other.label}}</span>
+              <div style="margin-top: 24px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{other.mo}}<span style="font-size: 16px; font-weight: 400; color: var(--grey-1)"> / mo</span></div>
+              <div style="font-size: 12px; line-height: 16px; color: var(--grey-1)">{{other.billed}}</div>
+              <div style="margin-top: 16px; font-size: 16px; line-height: 20px">{{other.credits}}</div>
+              <div style="margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; line-height: 20px">
+                <span style="display: inline-flex; align-items: center; gap: 4px"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true" style="color: var(--grey-2)"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{other.l1}}</span>
+                <sc-if value="{{other.hasL2}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 4px"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true" style="color: var(--grey-2)"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{other.l2}}</span></sc-if>
+              </div>
+              <sc-if value="{{isMonthly}}" hint-placeholder-val="{{ true }}">
+                <div style="align-self: stretch; display: flex; flex-direction: column; margin-top: auto; padding-top: 24px">
+                  <x-import component-from-global-scope="Broadcast.Button" variant="secondary" full-width="{{yes}}" on-click="{{later}}">Stay on monthly</x-import>
+                </div>
+              </sc-if>
+            </div>
+            <div style="border: 2px solid var(--success-1); border-radius: var(--radius-lg); padding: 19px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 6px 0">
+                <span style="font-size: 14px; line-height: 20px">{{offer.label}}</span>
+                <x-import component-from-global-scope="Broadcast.Tag" tone="green">+20% credits</x-import>
+              </div>
+              <div style="margin-top: 24px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{offer.mo}}<span style="font-size: 16px; font-weight: 400; color: var(--grey-1)"> / mo</span></div>
+              <div style="font-size: 12px; line-height: 16px; color: var(--grey-1)">billed annually</div>
+              <div style="margin-top: 16px; font-size: 16px; line-height: 20px">for {{offer.total}} credits / year</div>
+              <div style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--success-1)">{{offer.base}} + {{offer.bonus}} bonus credits</div>
+              <div style="margin-top: 16px; align-self: stretch; padding: 10px 12px; border-radius: var(--radius-md); background: var(--success-3); display: flex; align-items: center; gap: 10px; text-align: left">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: var(--success-1)"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4 6-1.5S14 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+                <div style="display: flex; flex-direction: column">
+                  <span style="font-size: 14px; line-height: 20px; font-weight: 600; color: var(--success-1)">{{offer.bonus}} credits free</span>
+                  <span style="font-size: 12px; line-height: 16px; color: var(--text-main)">Worth {{offer.worth}} at the monthly price</span>
+                </div>
+              </div>
+              <sc-if value="{{offer.hasNote}}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: 8px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px">
+                  <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true" style="color: var(--success-1)"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  {{offer.note}}
+                </div>
+              </sc-if>
+              <div style="align-self: stretch; display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 24px">
+                <x-import component-from-global-scope="Broadcast.Button" variant="primary" full-width="{{yes}}" on-click="{{primary}}">{{offer.cta}}</x-import>
+                <x-import component-from-global-scope="Broadcast.Button" variant="secondary" full-width="{{yes}}" on-click="{{goCompare}}">Compare annual plans</x-import>
+              </div>
+            </div>
+          </div>
+          <span style="font-size: 12px; line-height: 16px; color: var(--grey-1)">{{footer}}</span>
+        </x-import>
+      </sc-if>
+
+      <sc-if value="{{isCompare}}" hint-placeholder-val="{{ false }}">
+        <x-import component-from-global-scope="Broadcast.Modal" size="l" title="Compare annual plans" steps="{{steps}}" on-close="{{later}}">
+          <x-import component-from-global-scope="Broadcast.Slider" steps="{{ticks}}" value="{{idx}}" on-change="{{slide}}" label="How many messages will you send per year?" right="Annual plans, your tier or higher"></x-import>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+            <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 6px 0">
+                <span style="font-size: 14px">Annually</span>
+                <x-import component-from-global-scope="Broadcast.Tag" tone="green">+20% credits</x-import>
+              </div>
+              <div style="margin-top: 24px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{sel.mo}}<span style="font-size: 16px; font-weight: 400; color: var(--grey-1)"> / mo</span></div>
+              <div style="font-size: 12px; line-height: 16px; color: var(--grey-1)">billed annually</div>
+              <div style="margin-top: 16px; font-size: 16px; line-height: 20px">for {{sel.total}} credits / year</div>
+              <div style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--success-1)">{{sel.base}} + {{sel.bonus}} bonus credits</div>
+              <div style="margin-top: 16px; align-self: stretch; padding: 10px 12px; border-radius: var(--radius-md); background: var(--success-3); display: flex; align-items: center; gap: 10px; text-align: left">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: var(--success-1)"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4 6-1.5S14 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+                <div style="display: flex; flex-direction: column">
+                  <span style="font-size: 14px; line-height: 20px; font-weight: 600; color: var(--success-1)">{{sel.bonus}} credits free</span>
+                  <span style="font-size: 12px; line-height: 16px; color: var(--text-main)">Worth {{sel.worth}} at the monthly price</span>
+                </div>
+              </div>
+              <div style="align-self: stretch; display: flex; flex-direction: column; margin-top: auto; padding-top: 24px">
+                <x-import component-from-global-scope="Broadcast.Button" variant="primary" full-width="{{yes}}" on-click="{{goPayment}}">Continue</x-import>
+              </div>
+            </div>
+            <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
+              <span style="padding: 6px 0; font-size: 14px">Custom</span>
+              <div style="margin-top: 24px; font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em">Custom plan for<br>advanced users</div>
+              <div style="margin-top: 16px; font-size: 16px; line-height: 20px">More than 50,000 credits / mo</div>
+              <div style="font-size: 12px; line-height: 16px; color: var(--grey-1)">As low as 1.5¢/credit</div>
+              <div style="align-self: stretch; display: flex; flex-direction: column; margin-top: auto; padding-top: 32px">
+                <x-import component-from-global-scope="Broadcast.Button" variant="secondary" icon="chat" full-width="{{yes}}">Get in touch</x-import>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <x-import component-from-global-scope="Broadcast.Button" variant="secondary" on-click="{{goOffer}}">Back</x-import>
+          </div>
+        </x-import>
+      </sc-if>
+
+      <sc-if value="{{isPayment}}" hint-placeholder-val="{{ false }}">
+        <x-import component-from-global-scope="Broadcast.Modal" size="l" title="Switch to annual" steps="{{steps}}" on-close="{{later}}">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 24px; align-items: start">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Billing</span>
+              <x-import component-from-global-scope="Broadcast.Modal.Group">
+                <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px">
+                  <x-import component-from-global-scope="Broadcast.Radio" bare="{{yes}}" checked="{{yes}}" name="o2-period"></x-import>
+                  <span style="flex: 1">Pay annually</span>
+                  <x-import component-from-global-scope="Broadcast.Tag" tone="green">+{{sel.bonus}} bonus credits</x-import>
+                  <span style="white-space: nowrap; font-variant-numeric: tabular-nums"><b style="font-weight: 600">{{sel.mo}}</b> / month</span>
+                </div>
+              </x-import>
+              <span style="margin-top: 24px; font-size: 14px; line-height: 20px; font-weight: 600">Payment method</span>
+              <x-import component-from-global-scope="Broadcast.Modal.Group">
+                <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px">
+                  <x-import component-from-global-scope="Broadcast.Radio" bare="{{yes}}" checked="{{yes}}" name="o2-pm"></x-import>
+                  <span style="padding: 2px 6px; border-radius: var(--radius-sm); background: #1a1f71; color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: .5px">VISA</span>
+                  <span style="flex: 1">•••• 4242</span>
+                  <span style="font-size: 12px; color: var(--grey-1)">Primary</span>
+                </div>
+              </x-import>
+              <div><x-import component-from-global-scope="Broadcast.Button" variant="ghost" size="small" icon="plus">Add new card</x-import></div>
+              <div style="margin-top: 8px"><x-import component-from-global-scope="Broadcast.Alert" tone="info" title="{{payNote}}" style="width: 100%">Unused credits roll over. Next renewal {{renewDate}}.</x-import></div>
+            </div>
+            <div style="padding: 20px 16px; border-radius: var(--radius-xl); background: var(--grey-4); display: flex; flex-direction: column">
+              <span style="font-size: 16px; line-height: 20px; font-weight: 500">Details</span>
+              <div style="padding: 16px 0; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--grey-3); font-size: 14px; line-height: 20px">
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Plan</span><span style="text-align: right">Annual {{sel.base}}</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Plan credits</span><span style="font-variant-numeric: tabular-nums">{{sel.base}}</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Bonus credits (20%)</span><span style="font-variant-numeric: tabular-nums; color: var(--success-1); font-weight: 600">+{{sel.bonus}}</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Credits / year</span><span style="font-variant-numeric: tabular-nums">{{sel.total}}</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Bonus worth</span><span style="font-variant-numeric: tabular-nums; color: var(--success-1); font-weight: 600">{{sel.worth}}</span></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 600"><span>Total</span><span style="font-variant-numeric: tabular-nums">{{sel.yrCents}}</span></div>
+              <span style="margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--grey-1); text-align: right">+ applicable taxes</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 16px">
+            <x-import component-from-global-scope="Broadcast.Button" variant="primary" on-click="{{pay}}">Pay {{sel.yrCents}}</x-import>
+            <x-import component-from-global-scope="Broadcast.Button" variant="secondary" on-click="{{payBack}}">Back</x-import>
+          </div>
+        </x-import>
+      </sc-if>
+
+      <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+        <div style="align-self: center; margin-top: -32px">
+          <x-import component-from-global-scope="Broadcast.Modal" size="s" tone="success" title="You're on annual with 20% bonus credits">
+            <span>Annual {{sel.base}} + {{sel.bonus}} bonus credits at {{sel.yr}} / year until {{renewDate}}.</span>
+            <x-import component-from-global-scope="Broadcast.Button" variant="primary" full-width="{{yes}}" on-click="{{finish}}">Done</x-import>
+          </x-import>
+        </div>
+      </sc-if>
+
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { planKey: 'm500', step: 'offer', open: true, idx: 0, from: 'offer', done: false, now: Date.now() };
+  }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const s = this.state;
+    const R = window.React, B = window.Broadcast;
+    const icon = (name) => (R && B && B.Icon) ? R.createElement(B.Icon, { name }) : null;
+    const num = (n) => n.toLocaleString('en-US');
+    const usd = (n) => '$' + n.toLocaleString('en-US');
+    const usdC = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let ms = Math.max(0, Date.UTC(2027, 0, 1, 7, 59, 0) - s.now);
+    const D = 864e5, d = Math.floor(ms / D); ms -= d * D;
+    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+    const m = Math.floor(ms / 6e4); ms -= m * 6e4;
+    const pad = (n) => String(n).padStart(2, '0');
+    const ny = new Date(s.now); ny.setFullYear(ny.getFullYear() + 1);
+    const renewDate = ny.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    // Today's prices; new monthly prices (CWR-4775); new annual = 12 x monthly with +20% credits (CWR-4846). No keep-today's-price.
+    const OLD = { 250: { mo: 15, yr: 151 }, 500: { mo: 25, yr: 252 }, 2500: { mo: 99, yr: 1008 }, 10000: { mo: 329, yr: 3324 } };
+    const NEWMO = { 500: 29, 1000: 49, 2500: 119, 5000: 179, 7500: 259, 10000: 339, 15000: 479, 20000: 599, 25000: 699, 50000: 1299 };
+    const KEYS = [['m250', 'Monthly 250 · $15 / mo (retiring)'], ['m500', 'Monthly 500 · $25 / mo'], ['m2500', 'Monthly 2,500 · $99 / mo'], ['m10000', 'Monthly 10,000 · $329 / mo'], ['y500', 'Annual 6,000 · $252 / yr'], ['y2500', 'Annual 30,000 · $1,008 / yr']];
+    const monthly = s.planKey[0] === 'm', c = Number(s.planKey.slice(1)), tier = Math.max(c, 500);
+    const o = OLD[c], nmo = NEWMO[tier];
+    const pack = (t) => ({ mo: usd(NEWMO[t]), yr: usd(NEWMO[t] * 12), yrCents: usdC(NEWMO[t] * 12), base: num(t * 12), bonus: num(t * 12 * 0.2), total: num(t * 12 * 1.2), worth: usdC(Math.round(NEWMO[t] * 240) / 100) });
+    const TIERS = Object.keys(NEWMO).map(Number).filter((t) => t >= tier);
+    const idx = Math.min(s.idx, TIERS.length - 1);
+    const offerP = pack(tier), selP = pack(TIERS[idx]);
+    const NAV = [['Broadcasts', 'broadcasts-20'], ['Campaigns', 'campaigns-20'], ['Contacts', 'contacts-20'], ['Inbox', 'chat-20'], ['Billing & usage', 'billing-usage-20'], ['Settings', 'settings-20']];
+    const set = (p) => this.setState(p);
+    return {
+      yes: true,
+      nav: NAV.map(([l, i]) => ({ label: l, icon: icon(i), active: l === 'Billing & usage' })),
+      planOpts: KEYS.map(([v, l]) => ({ label: l, value: v })), planKey: s.planKey,
+      pickPlan: (v) => set({ planKey: v, step: 'offer', open: true, idx: 0, done: false }),
+      curPlan: s.done ? 'Annual ' + selP.base + ' + 20% bonus' : monthly ? num(c) + ' credits / month' : num(c * 12) + ' credits / year',
+      curPrice: s.done ? selP.total + ' credits a year, ' + selP.yr + ' / year' : monthly ? usd(o.mo) + ' / month, billed monthly' : usd(o.yr) + ' / year, renews Mar 3, 2027',
+      done: s.done, renewDate,
+      open: s.open, showBanner: !s.open && !s.done && monthly, left: d + 'd ' + pad(h) + 'h',
+      isOffer: s.step === 'offer', isCompare: s.step === 'compare', isPayment: s.step === 'payment', isDone: s.step === 'done',
+      steps: { items: ['Choose Plan', 'Payment'], current: s.step === 'payment' ? 2 : 1 },
+      isMonthly: monthly,
+      retiring: c === 250, notRetiring: c !== 250,
+      title: monthly ? 'Switch to annual, get 20% more credits' : 'Switch to the new annual plan, get 20% more credits',
+      alert: monthly
+        ? { title: 'Your plan price changes on Dec 31', text: 'Your ' + num(c) + '-credit plan moves to ' + usd(nmo) + ' / mo. Switch to annual and get 20% more credits at the new price.' }
+        : { title: 'Your annual price changes at renewal', text: 'Your plan renews at ' + offerP.yr + ' / year on Mar 3, 2027. Switch now and your new annual plan with 20% bonus credits starts right after payment.' },
+      cd: { d: d, h: pad(h), m: pad(m), s: pad(Math.floor(ms / 1e3)) },
+      offer: Object.assign({}, offerP, {
+        label: 'Annually',
+        note: 'Starts right after payment', hasNote: true,
+        cta: 'Switch to annual'
+      }),
+      other: monthly
+        ? { label: 'Your current price', mo: usd(o.mo), billed: 'billed monthly', credits: 'for ' + num(c) + ' credits / mo', l1: 'Until Dec 31, 2026', l2: 'Then ' + usd(nmo) + ' / mo' + (c === 250 ? ' for 500 credits' : ''), hasL2: true }
+        : { label: 'Today, until Mar 3, 2027', mo: usd(Math.round(o.yr / 12)), billed: 'billed annually', credits: 'for ' + num(c * 12) + ' credits / year', l1: 'Your current plan', l2: 'No bonus credits', hasL2: true },
+      footer: monthly ? 'No choice by December 31, 2026? We’ll switch you to ' + usd(nmo) + ' / mo automatically.' : 'No choice by Mar 3, 2027? We’ll renew you at ' + offerP.yr + ' / year with 20% bonus credits.',
+      ticks: TIERS.map((t) => { const n = t * 12; return n >= 1e6 ? (n / 1e6) + 'M' : (n / 1000) + 'K'; }), idx,
+      sel: selP,
+      payNote: monthly ? 'Your annual plan starts right after payment.' : 'Your new annual plan starts right after payment, and your billing year restarts today.',
+      slide: (i) => set({ idx: Number(i) }),
+      primary: () => set({ step: 'payment', idx: 0, from: 'offer' }),
+      goCompare: () => set({ step: 'compare' }),
+      goOffer: () => set({ step: 'offer' }),
+      goPayment: () => set({ step: 'payment', from: 'compare' }),
+      payBack: () => set({ step: s.from }),
+      pay: () => set({ step: 'done', done: true }),
+      finish: () => set({ open: false }),
+      later: () => set({ open: false }),
+      reopen: () => set({ open: true, step: 'offer' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Broadcast Design System tokens as CSS variables, written from its tokens.json (variables used by components/bundle.css). */
+:root{
+  --main:#2b5cff; --main-hover:#1a4ef9; --main-disabled:#aabeff; --secondary-fill:rgba(183, 191, 200, 0.3);
+  --soft-blue:#eef3ff; --soft-blue-hover:#d0e0fe; --soft-blue-active:#e7effe;
+  --extra-blue:#1885ea; --extra-blue-hover:#1362ac; --extra-blue-disabled:#a3cef7;
+  --text-main:#0b1b33; --text-secondary:#45506a;
+  --grey-1:#757d8a; --grey-2:#b7bfc8; --grey-3:#e0e6ee; --grey-4:#f3f5f8; --black:#14161a; --white:#ffffff;
+  --canvas:#f5f7fb; --overlay:rgba(20, 22, 26, 0.2);
+  --purple-1:#7a16f5; --purple-2:#c6afe2; --purple-3:#f0e4ff;
+  --orange-1:#f86919; --orange-2:#d6baaa; --orange-3:#ffeee4;
+  --aqua-1:#a4c5db; --aqua-2:#e4f4ff;
+  --success-1:#05944f; --success-2:#026233; --success-3:#e7f6ed;
+  --warning-1:#ffc043; --warning-2:#ba7d04; --warning-3:#855a04; --warning-4:#fff8e9; --note:#fcf7dd;
+  --error-1:#e11900; --error-2:#a11200; --error-3:#fff1f0;
+  --notify-1:#2e9ae4; --notify-2:#e6f7ff;
+  --sms:#2b5cff; --sms-soft:#dde5ff; --voice:#0e9f95; --voice-soft:#d8f0ee; --voicemail:#7a5af8; --voicemail-soft:#eae5fe; --campaign:#e8890c; --campaign-soft:#fbecd8;
+  --space-2xs:2px; --space-xs:4px; --space-sm:8px; --space-md:12px; --space-lg:16px; --space-xl:20px; --space-2xl:24px;
+  --radius-sm:4px; --radius-control:6px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px; --radius-2xl:20px; --radius-pill:100px;
+  --shadow-1:0 10px 40px 0 #53668914, 0 12px 16px 0 #53668914, 0 0 2px 0 #53668933;
+  --shadow-2:0 4px 8px -2px #1b2e5e0a;
+  --shadow-white:0 10px 40px 0 #53668914, 0 12px 16px 0 #53668914, 0 0 2px 0 #53668933;
+  --shadow-canvas:0 4px 8px -2px #1b2e5e0a;
+  --shadow-big:0 2.77px 2.21px 0 #68686812, 0 6.65px 5.32px 0 #6868680d, 0 12.52px 10.02px 0 #6868680b, 0 22.34px 17.87px 0 #68686809, 0 41.78px 33.42px 0 #68686807, 0 100px 80px 0 #68686805;
+  --font-sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Broadcast app — backup card prototype</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/broadcast/tokens.css">
+<link rel="stylesheet" href="ds/broadcast/components/bundle.css">
+<script src="ds/broadcast/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2b5cff}a:hover{color:#1a4ef9}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 960px; overflow: hidden; display: flex; font-family: var(--font-sans); color: var(--text-main); background: var(--white)">
+
+  <sc-if value="{{ isMain }}" hint-placeholder-val="{{ true }}">
+    <nav aria-label="Main" style="flex: none; width: 240px; box-sizing: border-box; padding: 16px 0; box-shadow: inset -1px 0 0 var(--grey-3); display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+      <div style="display: flex; flex-direction: column">
+        <div style="height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 12px">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2b5cff"></rect><circle cx="14" cy="14" r="6" fill="none" stroke="#ffffff" stroke-width="3"></circle></svg>
+          <span style="font-size: 14px; line-height: 16px; font-weight: 600">Main St Bakery</span>
+        </div>
+        <div style="height: 1px; background: var(--grey-3); margin: 8px 12px"></div>
+        <sc-for list="{{ mainNav }}" as="it" hint-placeholder-count="8">
+          <x-import component-from-global-scope="Broadcast.SidebarItem" label="{{ it.label }}" icon="{{ it.icon }}" active="{{ it.active }}" on-click="{{ it.go }}"></x-import>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <x-import component-from-global-scope="Broadcast.SidebarItem" label="Settings" icon="{{ settingsIcon }}" on-click="{{ goBilling }}"></x-import>
+        <div style="margin: 0 12px; padding: 12px; border-radius: var(--radius-lg); background: var(--grey-4); display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <span style="font-size: 14px; line-height: 16px; font-weight: 600">Pro Monthly</span>
+            <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--main)">Upgrade</span>
+          </div>
+          <div role="progressbar" aria-label="Credits remaining" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="height: 6px; border-radius: var(--radius-pill); background: var(--grey-3); overflow: hidden"><div style="height: 100%; width: 50%; background: var(--main); border-radius: var(--radius-pill)"></div></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; line-height: 16px; color: var(--grey-1)">
+            <span>1,240 credits</span>
+            <span style="display: inline-flex; align-items: center; gap: 4px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--success-1)"></span>Auto-recharge on</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ isBilling }}" hint-placeholder-val="{{ false }}">
+    <nav aria-label="Settings" style="flex: none; width: 240px; box-sizing: border-box; padding: 16px 0; box-shadow: inset -1px 0 0 var(--grey-3); display: flex; flex-direction: column">
+      <div style="height: 44px; padding: 0 8px 0 12px; display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">Settings</span>
+        <x-import component-from-global-scope="Broadcast.Button" variant="quiet" size="small" icon="close" title="Close settings" on-click="{{ goBroadcasts }}"></x-import>
+      </div>
+      <div style="height: 1px; background: var(--grey-3); margin: 8px 12px"></div>
+      <sc-for list="{{ settingsNav }}" as="it" hint-placeholder-count="10">
+        <x-import component-from-global-scope="Broadcast.SidebarItem" label="{{ it.label }}" icon="{{ it.icon }}" active="{{ it.active }}"></x-import>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+    <sc-if value="{{ bannerPrompt }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: none; outline: {{ ring.bannerAdd }}; outline-offset: -3px">
+        <x-import component-from-global-scope="Broadcast.Banner" tone="info" action="Add backup card" on-action="{{ openBackup }}" closable="{{ yes }}" on-close="{{ closeBanner }}">You’ve auto-recharged 9 times in the last 30 days. Add a backup card so a declined charge never stops your broadcasts.</x-import>
+      </div>
+    </sc-if>
+    <sc-if value="{{ bannerCharged }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: none; outline: {{ ring.updateCard }}; outline-offset: -3px">
+        <x-import component-from-global-scope="Broadcast.Banner" tone="warning" action="Update card" on-action="{{ goBilling }}" closable="{{ yes }}" on-close="{{ closeBanner }}">Visa •••• 4242 was declined. We charged your backup Mastercard •••• 5555 for {{ chargedWhat }}. Update your primary card to avoid this next time.</x-import>
+      </div>
+    </sc-if>
+    <sc-if value="{{ bannerFailed }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: none">
+        <x-import component-from-global-scope="Broadcast.Banner" tone="error" action="Update cards" on-action="{{ goBilling }}">{{ failedTitle }} {{ failedBody }}</x-import>
+      </div>
+    </sc-if>
+    <sc-if value="{{ hasResult }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: none; outline: {{ ring.toastLink }}; outline-offset: -3px">
+        <sc-if value="{{ resultLink }}" hint-placeholder-val="{{ false }}">
+          <x-import component-from-global-scope="Broadcast.Banner" tone="success" action="View in Billing" on-action="{{ goBilling }}" closable="{{ yes }}" on-close="{{ clearResult }}">{{ result }}</x-import>
+        </sc-if>
+        <sc-if value="{{ resultPlain }}" hint-placeholder-val="{{ true }}">
+          <x-import component-from-global-scope="Broadcast.Banner" tone="success" closable="{{ yes }}" on-close="{{ clearResult }}">{{ result }}</x-import>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <main style="flex: 1; min-height: 0; overflow: hidden">
+      <sc-if value="{{ isMain }}" hint-placeholder-val="{{ true }}">
+        <div style="padding: 32px 64px; display: flex; flex-direction: column; gap: 24px">
+          <x-import component-from-global-scope="Broadcast.PageHeader" title="Broadcasts"></x-import>
+          <x-import component-from-global-scope="Broadcast.Toolbar" search="{{ searchProps }}" actions="{{ toolbarActions }}"></x-import>
+          <x-import component-from-global-scope="Broadcast.DataTable" columns="{{ bColumns }}" rows="{{ broadcasts }}" selectable="{{ no }}"></x-import>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBilling }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 32px 64px 64px; max-width: 800px; display: flex; flex-direction: column; gap: 24px">
+          <x-import component-from-global-scope="Broadcast.PageHeader" title="Billing &amp; Usage"></x-import>
+
+          <section aria-label="Current plan" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; border: 1px solid var(--grey-3); border-radius: var(--radius-lg)">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--grey-1)">Current plan</span>
+              <span style="font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">Pro Monthly · 2,500 credits</span>
+              <span style="font-size: 14px; line-height: 20px; color: var(--grey-1)">Renews on Dec 15, 2026</span>
+            </div>
+            <x-import component-from-global-scope="Broadcast.Button" variant="secondary">Upgrade plan</x-import>
+          </section>
+
+          <x-import component-from-global-scope="Broadcast.SwitchCard" title="Auto-recharge" description="Automatically add 1,000 credits to your account when your balance goes below 500 credits." checked="{{ yes }}">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 12px; font-size: 14px; line-height: 20px">
+              <span style="color: var(--grey-1)">Charged to</span>
+              <b style="font-weight: 600">{{ primaryName }}</b>
+              <sc-if value="{{ hasBackup }}" hint-placeholder-val="{{ false }}">
+                <span style="color: var(--grey-1)">· if declined, backup</span>
+                <b style="font-weight: 600">{{ backupName }}</b>
+              </sc-if>
+              <sc-if value="{{ noBackup }}" hint-placeholder-val="{{ true }}">
+                <span style="color: var(--grey-1)">· no backup card</span>
+                <x-import component-from-global-scope="Broadcast.Button" variant="ghost" size="xsmall" icon="plus" on-click="{{ addBackup }}">Add backup card</x-import>
+              </sc-if>
+            </div>
+          </x-import>
+
+          <section aria-labelledby="pm-title" style="display: flex; flex-direction: column; gap: 12px">
+            <h2 id="pm-title" style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">Payment methods</h2>
+            <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg)">
+              <sc-for list="{{ cards }}" as="c" hint-placeholder-count="2">
+                <div style="position: relative; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; box-shadow: inset 0 -1px 0 var(--grey-3)">
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="19" rx="3.5" fill="#FFFFFF" stroke="#E0E6EE"></rect><rect x="6" y="7.5" width="20" height="5" rx="1" fill="{{ c.color }}"></rect></svg>
+                    <div style="width: 220px; display: grid; row-gap: 2px">
+                      <span style="font-size: 14px; line-height: 20px; font-weight: 600">{{ c.name }}</span>
+                      <span style="font-size: 12px; line-height: 16px; color: var(--grey-1)">Expires {{ c.exp }}</span>
+                    </div>
+                    <sc-if value="{{ c.hasTag }}" hint-placeholder-val="{{ true }}">
+                      <x-import component-from-global-scope="Broadcast.Tag" tone="{{ c.tagTone }}">{{ c.tag }}</x-import>
+                    </sc-if>
+                    <sc-if value="{{ c.declined }}" hint-placeholder-val="{{ false }}">
+                      <x-import component-from-global-scope="Broadcast.Tag" tone="red">Declined Dec 2</x-import>
+                    </sc-if>
+                  </div>
+                  <sc-if value="{{ c.hasMenu }}" hint-placeholder-val="{{ false }}">
+                    <span style="display: inline-flex; border-radius: 8px; outline: {{ c.menuRing }}; outline-offset: 3px">
+                      <x-import component-from-global-scope="Broadcast.Button" variant="quiet" size="small" icon="more" title="Card actions" active="{{ c.menuOpen }}" on-click="{{ c.toggle }}"></x-import>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{ c.menuOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="position: absolute; z-index: 3; top: 60px; right: 24px; width: 300px; border-radius: 8px; outline: {{ c.primaryRing }}; outline-offset: 3px">
+                      <x-import component-from-global-scope="Broadcast.DropdownMenu" items="{{ c.menuItems }}" on-select="{{ c.pick }}"></x-import>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ noBackup }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; background: var(--soft-blue); box-shadow: inset 0 -1px 0 var(--grey-3)">
+                  <div style="display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--main)">
+                    <x-import component-from-global-scope="Broadcast.Icon" name="shield-20"></x-import>
+                    <div style="display: flex; flex-direction: column; gap: 2px; color: var(--text-main)">
+                      <span style="font-size: 14px; line-height: 20px; font-weight: 600">No backup card</span>
+                      <span style="font-size: 14px; line-height: 20px; color: var(--grey-1); white-space: nowrap">We charge it if {{ primaryName }} is declined.</span>
+                    </div>
+                  </div>
+                  <span style="display: inline-flex; border-radius: 10px; outline: {{ ring.nudge }}; outline-offset: 3px">
+                    <x-import component-from-global-scope="Broadcast.Button" variant="primary" on-click="{{ addBackup }}">{{ nudgeLabel }}</x-import>
+                  </span>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ canAddCard }}" hint-placeholder-val="{{ true }}">
+                <div style="padding: 12px 16px">
+                  <x-import component-from-global-scope="Broadcast.Button" variant="ghost" icon="plus">Add credit card</x-import>
+                </div>
+              </sc-if>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+
+  <sc-if value="{{ reviewOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 10; display: flex; align-items: flex-start; justify-content: center; padding-top: 120px; background: var(--overlay)">
+      <x-import component-from-global-scope="Broadcast.Modal" size="l" title="Review Broadcast" eyebrow="New Broadcast" progress="{{ reviewProgress }}" on-close="{{ closeReview }}">
+        <sc-if value="{{ reviewCallout }}" hint-placeholder-val="{{ true }}">
+          <div style="border-radius: var(--radius-lg); outline: {{ ring.reviewAdd }}; outline-offset: 3px">
+            <x-import component-from-global-scope="Broadcast.Alert" tone="info" title="This broadcast needs more credits than you have now." link="{{ reviewAddLabel }}" on-link="{{ addBackup }}" closable="{{ yes }}" on-close="{{ dismissReview }}" style="width: 100%">Auto-recharge charges {{ primaryName }} during the send. Add a backup in case it’s declined.</x-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ reviewCovered }}" hint-placeholder-val="{{ false }}">
+          <x-import component-from-global-scope="Broadcast.Alert" tone="success" title="{{ coveredTitle }}" style="width: 100%">You’re covered for this send.</x-import>
+        </sc-if>
+        <x-import component-from-global-scope="Broadcast.DataTable" columns="{{ reviewColumns }}" rows="{{ reviewRows }}" selectable="{{ no }}"></x-import>
+        <div style="display: flex; gap: 12px; margin-top: 16px">
+          <span style="display: inline-flex; border-radius: 10px; outline: {{ ring.schedule }}; outline-offset: 3px">
+            <x-import component-from-global-scope="Broadcast.Button" variant="primary" on-click="{{ schedule }}">Schedule</x-import>
+          </span>
+          <x-import component-from-global-scope="Broadcast.Button" variant="secondary" on-click="{{ closeReview }}">Cancel</x-import>
+        </div>
+      </x-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ backupOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 20; display: flex; align-items: flex-start; justify-content: center; padding-top: 120px; background: var(--overlay)">
+      <dc-import name="BackupCardModal" variant="{{ modalVariant }}" mark="{{ mark }}" on-close="{{ closeBackup }}" on-save="{{ saveBackup }}" hint-size="528px,640px"></dc-import>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["test1","review","billing","charged","failed"],"default":"billing"},"cards":{"editor":"enum","options":["one","two"],"default":"one"},"highVolume":{"editor":"boolean","default":false},"plan":{"editor":"boolean","default":false},"preset":{"editor":null},"mark":{"editor":null},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const R = window.React, B = window.Broadcast;
+    const h = (C, p, ...kids) => (R && C) ? R.createElement(C, p, ...kids) : null;
+    const icon = (name) => h(B && B.Icon, { name });
+    const start = this.props.start ?? 'billing';
+    const preset = this.props.preset || {};
+    const g = (k, d) => (st[k] !== undefined ? st[k] : (preset[k] !== undefined ? preset[k] : d));
+    const mark = this.props.mark || '';
+    const RING = '3px solid var(--orange-1)';
+    const ring = {};
+    ['bannerAdd', 'updateCard', 'newBroadcast', 'nudge', 'reviewAdd', 'schedule', 'toastLink'].forEach((k) => { ring[k] = mark === k ? RING : 'none'; });
+    const usedBackup = start === 'charged' || start === 'failed';
+    const route = g('route', start === 'billing' ? 'billing' : 'broadcasts');
+    const banner = g('banner', start === 'test1' ? 'prompt' : (usedBackup ? start : null));
+    const primary = g('primary', 'visa');
+    const backup = g('backup', usedBackup ? 'mc' : null);
+    const declined = g('declined', usedBackup);
+    const amex = g('amex', false);
+    const modal = g('modal', null);
+    const plan = this.props.plan ?? false;
+
+    // Card-brand colours stand in for the DS Cards asset group (logos not copied to this canvas).
+    const defs = {
+      visa: { name: 'Visa •••• 4242', exp: '11/27', color: '#1A1F71' },
+      mc: { name: 'Mastercard •••• 5555', exp: '08/28', color: '#EB001B' },
+      amex: { name: 'Amex •••• 1005', exp: '04/29', color: '#2E77BC' },
+    };
+    const ids = ['visa'];
+    if ((this.props.cards ?? 'one') === 'two' || backup === 'mc' || primary === 'mc') ids.push('mc');
+    if (amex) ids.push('amex');
+    const ordered = [primary].concat(ids.filter((i) => i !== primary));
+    const spare = ordered.find((i) => i !== primary && i !== backup) || null;
+
+    // No toasts in Broadcast: results go to the global alert strip as a success Banner that hides after 3 s.
+    const flash = (text, link) => {
+      this.setState({ toast: text, toastLink: !!link });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => this.setState({ toast: null }), 3000);
+    };
+    const setBackup = (id) => {
+      const rt = g('returnTo', null);
+      this.setState({ backup: id, modal: modal === 'backup' ? (rt || null) : modal, menu: null, banner: banner === 'prompt' ? null : banner });
+      flash(defs[id].name + ' is now your backup card.', route !== 'billing');
+    };
+    const openBackupModal = () => {
+      if (spare && modal !== 'review') { setBackup(spare); return; }
+      this.setState({ modal: 'backup', returnTo: modal === 'review' ? 'review' : null });
+    };
+
+    const hint = (title, text) => h('span', { style: { display: 'flex', flexDirection: 'column', gap: 2, padding: '6px 0' } },
+      h('span', { style: { fontSize: 14, lineHeight: '16px' } }, title),
+      h('span', { style: { fontSize: 12, lineHeight: '16px', color: 'var(--grey-1)' } }, text));
+
+    const cards = ordered.map((id) => {
+      const isPrimary = id === primary;
+      const isBackup = id === backup;
+      const makePrimary = () => {
+        this.setState({ primary: id, backup: isBackup ? null : backup, declined: false, banner: usedBackup ? null : banner, menu: null });
+        flash(defs[id].name + ' is now your primary card.', false);
+      };
+      const menuItems = [{ label: hint('Make Primary', 'Charged first for your plan, credits and fees') }];
+      if (!isBackup) menuItems.push({ label: hint('Make Backup', 'Charged only when your primary card is declined') });
+      menuItems.push({ label: 'Delete', danger: true });
+      return {
+        name: defs[id].name, exp: defs[id].exp, color: defs[id].color,
+        hasTag: isPrimary || isBackup,
+        tag: isPrimary ? 'Primary' : 'Backup',
+        tagTone: isPrimary ? 'grey' : 'blue',
+        declined: declined && id === 'visa',
+        hasMenu: !isPrimary,
+        menuOpen: !isPrimary && g('menu', null) === id,
+        menuRing: mark === 'menu-' + id ? RING : 'none',
+        primaryRing: mark === 'primary-' + id ? RING : 'none',
+        menuItems,
+        toggle: () => this.setState({ menu: g('menu', null) === id ? null : id }),
+        pick: (item, i) => {
+          if (i === 0) makePrimary();
+          else if (!isBackup && i === 1) setBackup(id);
+          else this.setState({ menu: null });
+        },
+      };
+    });
+
+    const go = (r) => () => this.setState({ route: r, menu: null });
+    const mainNav = [
+      ['Analytics', 'analytics-20'], ['Inbox', 'chat-20'], ['Broadcasts', 'broadcasts-20'], ['Campaigns', 'campaigns-20'],
+      ['Triggers', 'triggers-20'], ['Keywords', 'keywords-20'], ['Web Forms', 'webforms-20'], ['Contacts', 'contacts-20'],
+    ].map(([label, name]) => ({ label, icon: icon(name), active: label === 'Broadcasts', go: go('broadcasts') }));
+    const settingsNav = [
+      ['Account', 'account-20'], ['Company', 'company-20'], ['Compliance', 'shield-20'], ['Billing & Usage', 'billing-usage-20'],
+      ['Numbers', 'toll-free-20'], ['Integrations', 'integrations-20'], ['Conversions', 'conversion-20'], ['Audio', 'audio-20'],
+      ['URL Shortener', 'link-20'], ['API keys', 'developer-20'],
+    ].map(([label, name]) => ({ label, icon: icon(name), active: label === 'Billing & Usage' }));
+
+    const CH = { SMS: 'sms', Voice: 'voice', Ringless: 'voicemail' };
+    const rows = [];
+    if (g('scheduled', false)) rows.push({ name: 'Holiday flash sale', status: 'Sending', list: 'All customers', type: 'SMS', time: 'Dec 2, 2026 at 3:05 PM', total: '12,400', success: null, failed: null });
+    rows.push(
+      { name: 'December newsletter', status: 'Finished', list: 'Newsletter', type: 'SMS', time: 'Dec 1, 2026 at 10:00 AM', total: '8,420', success: '8,301', failed: '119' },
+      { name: 'Appointment reminder', status: 'Finished', list: 'Clients', type: 'Voice', time: 'Nov 28, 2026 at 9:00 AM', total: '1,210', success: '1,188', failed: '22' },
+      { name: 'Black Friday preview', status: 'Finished', list: 'All customers', type: 'Ringless', time: 'Nov 27, 2026 at 11:30 AM', total: '12,050', success: '11,872', failed: '178' }
+    );
+    const bColumns = [
+      { key: 'name', label: 'Name' },
+      { key: 'status', label: 'Status', width: 140, render: (r) => h(B && B.Status, { status: r.status }) },
+      { key: 'list', label: 'List', width: 170, render: (r) => h(B && B.ListChip, null, r.list) },
+      { key: 'type', label: 'Type', width: 120, render: (r) => h(B && B.ChannelLabel, { channel: CH[r.type] }, r.type) },
+      { key: 'time', label: 'Send time', width: 210 },
+      { key: 'total', label: 'Total', width: 90 },
+      { key: 'success', label: 'Success', width: 90 },
+      { key: 'failed', label: 'Failed', width: 80 },
+    ];
+    const newBtn = h(B && B.Button, { variant: 'primary', icon: 'plus', onClick: () => this.setState({ modal: 'review', reviewDismissed: false, backupDuringReview: false }) }, 'New broadcast');
+    const toolbarActions = h('span', { style: { display: 'inline-flex', borderRadius: 10, outline: ring.newBroadcast, outlineOffset: 3 } }, newBtn);
+
+    const returnTo = g('returnTo', null);
+    const reviewOpen = modal === 'review' || (modal === 'backup' && returnTo === 'review');
+    const toastText = g('toast', null);
+    const toastLink = !!g('toastLink', false);
+    return {
+      yes: true,
+      no: false,
+      ring,
+      mark,
+      settingsIcon: icon('settings-20'),
+      isMain: route === 'broadcasts',
+      isBilling: route === 'billing',
+      bannerPrompt: banner === 'prompt',
+      bannerCharged: banner === 'charged',
+      bannerFailed: banner === 'failed',
+      chargedWhat: plan ? 'your Pro Monthly renewal' : 'auto-recharge (1,000 credits)',
+      failedTitle: plan ? 'We couldn’t renew your plan.' : 'Auto-recharge failed on both cards.',
+      failedBody: plan
+        ? 'Visa •••• 4242 and Mastercard •••• 5555 were declined. We’ll retry, but update a card to keep your account active.'
+        : 'Visa •••• 4242 and Mastercard •••• 5555 were declined. Auto-recharge is paused for 24 hours or until you update a card; broadcasts stop when credits run out.',
+      mainNav,
+      settingsNav,
+      searchProps: { placeholder: 'Search', style: { width: 240 } },
+      toolbarActions,
+      bColumns,
+      broadcasts: rows,
+      cards,
+      primaryName: defs[primary].name,
+      backupName: backup ? defs[backup].name : '',
+      coveredTitle: (backup ? defs[backup].name : '') + ' is your backup card.',
+      hasBackup: !!backup,
+      noBackup: !backup,
+      canAddCard: ordered.length < 3,
+      nudgeLabel: spare ? 'Use ' + defs[spare].name + ' as backup' : 'Add backup card',
+      reviewAddLabel: spare ? 'Use ' + defs[spare].name + ' as backup' : 'Add backup card',
+      reviewOpen,
+      reviewProgress: { current: 3, total: 3 },
+      reviewColumns: [{ key: 'from', label: 'Send from' }, { key: 'time', label: 'Send time' }, { key: 'contacts', label: 'Total contacts' }, { key: 'credits', label: 'Total credits' }],
+      reviewRows: [{ from: '(512) 555-0148', time: 'Immediately', contacts: '12,400', credits: '12,400' }],
+      reviewCallout: !backup && !g('reviewDismissed', false),
+      reviewCovered: !!backup && g('backupDuringReview', false),
+      backupOpen: modal === 'backup',
+      modalVariant: spare ? 'existing' : ((this.props.highVolume ?? false) ? 'highVolume' : 'new'),
+      hasResult: !!toastText,
+      result: toastText || '',
+      resultLink: !!toastText && toastLink,
+      resultPlain: !!toastText && !toastLink,
+      clearResult: () => this.setState({ toast: null }),
+      goBilling: () => this.setState({ route: 'billing', menu: null }),
+      goBroadcasts: go('broadcasts'),
+      closeBanner: () => this.setState({ banner: null }),
+      openBackup: openBackupModal,
+      addBackup: () => {
+        if (modal === 'review') {
+          this.setState({ backupDuringReview: true });
+          if (spare) { this.setState({ backup: spare }); return; }
+        }
+        openBackupModal();
+      },
+      closeBackup: () => this.setState({ modal: returnTo || null }),
+      saveBackup: (card) => {
+        const id = String(card).indexOf('Mastercard') === 0 ? 'mc' : 'amex';
+        if (id === 'amex') this.setState({ amex: true });
+        setBackup(id);
+      },
+      closeReview: () => this.setState({ modal: null }),
+      dismissReview: () => this.setState({ reviewDismissed: true }),
+      schedule: () => {
+        this.setState({ modal: null, scheduled: true });
+        flash('Broadcast “Holiday flash sale” is sending.', false);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

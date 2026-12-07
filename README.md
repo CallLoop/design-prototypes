@@ -14,6 +14,8 @@ Each prototype is a single self-contained HTML file — no build step, no depend
 | Twilio integration | [CallLoop-Twilio-Prototype.html](CallLoop-Twilio-Prototype.html) | [05 · Twilio](design-system/prototypes/twilio.md) | Connecting Twilio and choosing numbers in one flow, plus buying Call Loop or Twilio numbers from one dialog (CWR-4577) |
 | Twilio Messaging Service | [CallLoop-TwilioMessagingService-Prototype.html](CallLoop-TwilioMessagingService-Prototype.html) | [08 · Twilio Messaging Service](design-system/prototypes/twilio-messaging-service.md) | Required Messaging Service selector when buying a number through Twilio (CWR-4778) |
 | New pricing | [CallLoop-NewPricing-Prototype.html](CallLoop-NewPricing-Prototype.html) | [09 · New pricing](design-system/prototypes/new-pricing.md) | Keep-your-pricing announcement, Upgrade plan on the new plan lines, Buy credits packs per plan (CWR-4775). Built on the Broadcast Design System; React 18 loads from cdnjs |
+| Backup card | [backup-card/](https://callloop.github.io/design-prototypes/backup-card/) | 13 · Backup card (canvas) | Ask for a backup payment card and charge it when the primary card fails (CWR-4837). Exported from the design canvas |
+| Annual bonus credits | [annual-bonus/](https://callloop.github.io/design-prototypes/annual-bonus/) | [14 · Annual bonus credits](design-system/prototypes/annual-bonus.md) | Annual = 12× monthly + 20% bonus credits; Option A vs Option B (CWR-4846). Exported from the design canvas |
 
 ## Design system
 
@@ -26,6 +28,17 @@ The design system is in [design-system/](design-system/README.md), synced from t
 
 - **Online:** the repo is published with GitHub Pages at **https://callloop.github.io/design-prototypes/**, a hub page with a card for every prototype. Each prototype also has a short link, for example [/analytics](https://callloop.github.io/design-prototypes/analytics), [/buy-number](https://callloop.github.io/design-prototypes/buy-number) and [/clickbank](https://callloop.github.io/design-prototypes/clickbank). Its full file name works too. Every push to `main` redeploys the site in about a minute. The repo and site are public, so anyone with a link can open them.
 - **Locally:** clone the repo (or download the file) and open the `.html` file in your browser.
+
+## Publishing a design-canvas page
+
+New prototypes are built on the Claude design canvas (one page per prototype, artboards in `.dc.html`). To share one, export its canvas page here instead of linking the canvas:
+
+1. Download the page's files from the canvas artifact (`canvas.json`, its `*.dc.html` artboards and `ds/broadcast/…`) into one folder.
+2. Run `python tools/canvas/export_canvas_page.py --src <that folder> --page <canvas page id> --subtitle "CWR-1234 · …"`. It writes `<page id>/` with the artboards, a snapshot of the Design System and a viewer (`index.html`) that plays them with [tools/canvas/dc-lite.js](tools/canvas/dc-lite.js).
+3. Add a row to the table above and a `PROTOTYPES` entry in [index.html](index.html) with `file:'<page id>/'`.
+4. Commit and push to `main`. Each screen has its own link: `https://callloop.github.io/design-prototypes/<page id>/#<Artboard>`; tweaks go after `?`, for example `#BackupFlowBilling?cards=two`.
+
+Re-run the export after the canvas page changes; it replaces the folder.
 
 ## Adding a new prototype
 
