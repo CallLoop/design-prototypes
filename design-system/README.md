@@ -9,6 +9,8 @@ The local copy of the Call Loop design system, synced read-only from Figma, plus
 | 03 | [Buy number](prototypes/buy-number.md) | Buy-a-phone-number flow |
 | 04 | [ClickBank integration](prototypes/clickbank.md) | Integrations page and the ClickBank connect flow |
 | 05 | [Twilio integration](prototypes/twilio.md) | Connect Twilio and choose numbers in one flow, Call Loop vs Twilio number sources |
+| 06 | [Mandatory 2FA](prototypes/mandatory-2fa.md) | Settings › 2FA with MFA_ENFORCEMENT_ENABLED on: toggle hidden, "required" info line (CWR-4691) |
+| 07 | [Broadcast MCP](prototypes/broadcast-mcp.md) | Connect an AI app: settings, sign-in, per-area permissions, in-chat send preview (CWR-4668, CWR-4701) |
 | 08 | [Twilio Messaging Service](prototypes/twilio-messaging-service.md) | Required Messaging Service selector when buying a number through Twilio (CWR-4778) |
 | 09 | [New pricing](prototypes/new-pricing.md) | Keep-your-pricing announcement, Upgrade plan on the new plan lines, Buy credits packs per plan (CWR-4775) |
 | 14 | [Annual bonus credits](prototypes/annual-bonus.md) | Upcoming change: annual = 12× monthly + 20% bonus credits in Upgrade plan; Option A keeps current price vs Option B bonus offer replaces it (CWR-4846) |
