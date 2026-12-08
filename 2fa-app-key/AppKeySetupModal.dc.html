@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up app verification</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Roboto+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div role="dialog" aria-modal="true" aria-labelledby="app-setup-title" style="width: 368px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 12px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #14161A; box-shadow: 0 0 2px rgba(83,102,137,.2), 0 12px 16px rgba(83,102,137,.08), 0 10px 40px rgba(83,102,137,.08)">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 24px 16px 32px">
+    <h2 id="app-setup-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em">Set up app verification</h2>
+    <button type="button" aria-label="Close" style="flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #757D8A; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; padding: 0 32px 32px 32px">
+    <div style="display: flex; align-items: flex-start; gap: 8px; padding: 12px; border-radius: 8px; background: #E6F7FF">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="8" fill="#1885EA"></circle><path d="M8 7.25v4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="4.75" r="1" fill="#FFFFFF"></circle></svg>
+      <span style="font-size: 14px; line-height: 20px; color: #2C2D2E">Scan the QR code using the authenticator app</span>
+    </div>
+
+    <div style="margin-top: 12px; display: flex; align-items: center; justify-content: center; padding: 12px; border: 1px solid #E0E6EE; border-radius: 12px">
+      <svg width="172" height="172" viewBox="0 0 21 21" role="img" aria-label="QR code" shape-rendering="crispEdges"><path fill="#14161A" fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z"></path><path fill="#14161A" d="M8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 4h1v3h-1zM8 6h2v2H8zM0 8h2v1H0zM3 8h3v1H3zM8 9h3v2H8zM12 8h2v1h-2zM15 8h2v2h-2zM18 9h3v1h-3zM1 10h2v2H1zM5 10h2v1H5zM13 10h1v3h-1zM16 11h3v1h-3zM9 12h2v1H9zM19 12h2v2h-2zM8 14h2v2H8zM11 14h3v1h-3zM15 14h2v3h-2zM18 15h2v1h-2zM10 16h2v2h-2zM13 17h1v2h-1zM8 18h1v3H8zM17 18h4v1h-4zM15 19h1v2h-1zM10 19h2v1h-2zM19 20h2v1h-2z"></path></svg>
+    </div>
+
+    <sc-if value="{{ showKey }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
+        <span id="setup-key-label" style="font-size: 13px; line-height: 18px; color: #757D8A">Can’t scan the code? Enter this key in your app manually.</span>
+        <div style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 8px 8px 8px 16px; border: 1px solid #E0E6EE; border-radius: 8px; background: #F3F5F8">
+          <span aria-labelledby="setup-key-label" style="flex: 1; min-width: 0; display: flex; flex-direction: column; font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: 0.06em; color: #14161A; user-select: all">
+            <span>{{ keyLine1 }}</span>
+            <span>{{ keyLine2 }}</span>
+          </span>
+          <div style="position: relative; display: flex; flex: none">
+            <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="position: absolute; right: 0; bottom: calc(100% + 8px); padding: 6px 10px; border-radius: 8px; background: #14161A; color: #FFFFFF; font-size: 12px; line-height: 16px; white-space: nowrap">Copied<span style="position: absolute; right: 15px; bottom: -4px; width: 8px; height: 8px; background: #14161A; transform: rotate(45deg)"></span></div>
+            </sc-if>
+            <button type="button" aria-label="{{ copyLabel }}" onClick="{{ copy }}" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 8px; background: {{ copyBg }}; color: {{ copyColor }}; cursor: pointer">
+              <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9L12.5 5"></path></svg>
+              </sc-if>
+              <sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14.29 4H5.71C4.77 4 4 4.77 4 5.71v8.58C4 15.23 4.77 16 5.71 16h8.58c.94 0 1.71-.77 1.71-1.71V5.71C16 4.77 15.23 4 14.29 4Z" fill="currentColor"></path><path d="M0 2.29C0 1.02 1.02 0 2.29 0h9.14a1.14 1.14 0 0 1 0 2.29H2.86a.57.57 0 0 0-.57.57v8.57a1.14 1.14 0 0 1-2.29 0V2.29Z" fill="currentColor"></path></svg>
+              </sc-if>
+            </button>
+          </div>
+        </div>
+        <span style="font-size: 12px; line-height: 16px; color: #757D8A">Time-based · 6 digits · 30 seconds</span>
+      </div>
+    </sc-if>
+
+    <p style="margin: 24px 0 4px 0; font-size: 14px; line-height: 20px; font-weight: 500">Enter the 6-digit code</p>
+    <span style="font-size: 14px; line-height: 20px; color: #757D8A">Check your authenticator app</span>
+    <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(6, 44px); justify-content: space-between">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" style="width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #E0E6EE; border-radius: 12px; text-align: center; font-size: 20px; color: #14161A; outline-color: #1364F9">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" style="width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #E0E6EE; border-radius: 12px; text-align: center; font-size: 20px; color: #14161A; outline-color: #1364F9">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" style="width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #E0E6EE; border-radius: 12px; text-align: center; font-size: 20px; color: #14161A; outline-color: #1364F9">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" style="width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #E0E6EE; border-radius: 12px; text-align: center; font-size: 20px; color: #14161A; outline-color: #1364F9">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" style="width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #E0E6EE; border-radius: 12px; text-align: center; font-size: 20px; color: #14161A; outline-color: #1364F9">
+      <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" style="width: 44px; height: 44px; box-sizing: border-box; border: 1px solid #E0E6EE; border-radius: 12px; text-align: center; font-size: 20px; color: #14161A; outline-color: #1364F9">
+    </div>
+
+    <div style="margin-top: 32px; display: flex; gap: 12px">
+      <button type="button" style="height: 40px; padding: 0 20px; border: 0; border-radius: 8px; background: #1364F9; color: #FFFFFF; font-size: 14px; line-height: 16px; font-weight: 600; cursor: pointer">Verify</button>
+      <button type="button" style="height: 40px; padding: 0 20px; border: 0; border-radius: 8px; background: #E0E6EE; color: #14161A; font-size: 14px; line-height: 16px; font-weight: 600; cursor: pointer">Back</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["ready","copied","today"],"default":"ready"},"setupKey":{"editor":null},"$preview":{"width":368,"height":740}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const variant = this.props.variant ?? 'ready';
+    const key = String(this.props.setupKey ?? 'K5QW4ZLTONSXE3DFMJ2G6YLNNFXGO33U');
+    const groups = key.match(/.{1,4}/g) || [];
+    const copied = st.copied !== undefined ? st.copied : variant === 'copied';
+    return {
+      showKey: variant !== 'today',
+      keyLine1: groups.slice(0, 4).join(' '),
+      keyLine2: groups.slice(4).join(' '),
+      copied,
+      notCopied: !copied,
+      copyLabel: copied ? 'Setup key copied' : 'Copy setup key',
+      copyBg: copied ? '#E7F8EE' : '#FFFFFF',
+      copyColor: copied ? '#0F7B3F' : '#2C2D2E',
+      copy: () => {
+        try { navigator.clipboard && navigator.clipboard.writeText(key); } catch (e) {}
+        this.setState({ copied: true });
+        clearTimeout(this._t);
+        this._t = setTimeout(() => this.setState({ copied: false }), 2000);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

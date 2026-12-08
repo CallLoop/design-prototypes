@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2FA app setup key states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Roboto+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1360px; height: 960px; box-sizing: border-box; padding: 48px; background: #F3F5F8; font-family: Inter, system-ui, sans-serif; color: #14161A; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em">Set up app verification — setup key for manual entry</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 20px; color: #757D8A">CWR-4867 · Settings › Privacy › Two-factor › Add method › Authenticator app</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, 368px); justify-content: space-between; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #757D8A">Today · QR code only, no key to paste</span>
+      <dc-import name="AppKeySetupModal" variant="today" hint-size="368px,580px"></dc-import>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #1364F9">1 · New · setup key under the QR code</span>
+      <dc-import name="AppKeySetupModal" variant="ready" hint-size="368px,740px"></dc-import>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #1364F9">2 · Copied · check icon + “Copied” for 2 s</span>
+      <dc-import name="AppKeySetupModal" variant="copied" hint-size="368px,740px"></dc-import>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
