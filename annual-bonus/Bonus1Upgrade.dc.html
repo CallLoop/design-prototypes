@@ -54,38 +54,33 @@ button{font-family:inherit}
           </sc-if>
           <x-import component-from-global-scope="Broadcast.Slider" steps="{{ticks}}" value="{{idx}}" on-change="{{slide}}" disabled="{{isPayg}}" label="{{sliderLabel}}" right="{{paygBtn}}"></x-import>
           <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-            <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
+            <div style="border: {{cardBorder}}; border-radius: var(--radius-lg); padding: {{cardPad}}; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
               <sc-if value="{{notPayg}}" hint-placeholder-val="{{ true }}">
                 <div role="group" aria-label="Billing period" style="display: inline-flex; padding: 3px; border-radius: var(--radius-md); background: var(--grey-4); gap: 2px">
                   <button aria-pressed="{{mPressed}}" onClick="{{pickMonthly}}" style="padding: 6px 12px; border: 0; border-radius: var(--radius-control); font-size: 14px; background: {{mBg}}; color: {{mFg}}; box-shadow: {{mSh}}; cursor: pointer">Monthly</button>
-                  <button aria-pressed="{{aPressed}}" onClick="{{pickAnnual}}" style="padding: 6px 12px; border: 0; border-radius: var(--radius-control); font-size: 14px; background: {{aBg}}; color: {{aFg}}; box-shadow: {{aSh}}; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">Annually <span style="font-size: 10px; font-weight: 600; color: var(--success-1); background: var(--success-3); padding: 1px 4px; border-radius: var(--radius-sm)">+20% credits</span></button>
+                  <button aria-pressed="{{aPressed}}" onClick="{{pickAnnual}}" style="padding: 6px 12px; border: 0; border-radius: var(--radius-control); font-size: 14px; background: {{aBg}}; color: {{aFg}}; box-shadow: {{aSh}}; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">Annually <span style="font-size: 11px; line-height: 16px; font-weight: 600; color: var(--success-1); background: var(--success-3); padding: 1px 6px; border-radius: var(--radius-sm)">Get 20% More Credits!</span></button>
                 </div>
               </sc-if>
               <sc-if value="{{isPayg}}" hint-placeholder-val="{{ false }}">
                 <span style="padding: 6px 0; font-size: 14px">Pay As You Go</span>
               </sc-if>
-              <div style="margin-top: 32px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{card.price}}<span style="font-size: 16px; font-weight: 400; color: var(--grey-1)"> {{card.unit}}</span></div>
-              <div style="height: 16px; font-size: 12px; line-height: 16px; color: var(--grey-1)">{{card.billed}}</div>
-              <div style="margin-top: 16px; font-size: 16px; line-height: 20px">{{card.credits}}</div>
+              <div style="margin-top: 28px; display: flex; align-items: baseline; justify-content: center; gap: 8px">
+                <span style="font-size: 56px; line-height: 64px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{card.big}}</span>
+                <span style="font-size: 18px; line-height: 24px; color: var(--grey-1)">{{card.bigUnit}}</span>
+              </div>
+              <div style="font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums"><b style="font-weight: 600">{{card.price}}</b> {{card.per}}</div>
+              <div style="font-size: 13px; line-height: 18px; color: var(--grey-1); font-variant-numeric: tabular-nums"><s style="display: {{card.wasDisplay}}; margin-right: 4px; color: var(--grey-2)">{{card.was}}</s><b style="font-weight: 600; color: {{card.rateColor}}">{{card.rate}}</b> {{card.rateLabel}}</div>
+              <div style="display: {{card.extraDisplay}}; font-size: 13px; line-height: 18px; color: var(--grey-1); font-variant-numeric: tabular-nums">Additional credits <b style="font-weight: 600; color: var(--text-main)">{{card.extra}}</b> each</div>
               <sc-if value="{{card.isBonus}}" hint-placeholder-val="{{ false }}">
-                <div style="align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 4px">
-                  <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--success-1)">
-                    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                    {{card.bonusLine}}
-                  </div>
-                  <div style="margin-top: 12px; align-self: stretch; padding: 10px 12px; border-radius: var(--radius-md); background: var(--success-3); display: flex; align-items: center; gap: 10px; text-align: left">
-                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: var(--success-1)"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4 6-1.5S14 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
-                    <div style="display: flex; flex-direction: column">
-                      <span style="font-size: 14px; line-height: 20px; font-weight: 600; color: var(--success-1)">{{card.bonus}} credits free</span>
-                      <span style="font-size: 12px; line-height: 16px; color: var(--text-main)">Worth {{card.worth}} at the monthly price</span>
-                    </div>
-                  </div>
-                </div>
+                <span style="margin-top: 12px; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--success-3); color: var(--success-1); font-size: 13px; line-height: 18px; font-weight: 500">{{card.bonusYr}} bonus credits</span>
               </sc-if>
               <sc-if value="{{card.notBonus}}" hint-placeholder-val="{{ true }}">
-                <div style="font-size: 12px; line-height: 16px; color: var(--grey-1)">{{card.hint}}</div>
+                <button type="button" onClick="{{pickAnnual}}" aria-label="Switch to annual billing" style="margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; white-space: nowrap; border: 1px dashed var(--success-1); border-radius: var(--radius-pill); background: var(--white); color: var(--success-1); font-size: 13px; line-height: 18px; font-weight: 500; cursor: pointer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4 6-1.5S14 9 12 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
+                  {{card.hint}}
+                </button>
               </sc-if>
-              <div style="align-self: stretch; display: flex; flex-direction: column; margin-top: 32px">
+              <div style="align-self: stretch; display: flex; flex-direction: column; margin-top: auto; padding-top: 28px">
                 <x-import component-from-global-scope="Broadcast.Button" variant="primary" full-width="{{yes}}" disabled="{{isCurrent}}" on-click="{{goPayment}}">{{contLabel}}</x-import>
               </div>
             </div>
@@ -124,14 +119,14 @@ button{font-family:inherit}
                   <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px">
                     <x-import component-from-global-scope="Broadcast.Radio" bare="{{yes}}" checked="{{monthlyOn}}" name="b-period" on-change="{{pickMonthly}}"></x-import>
                     <span style="flex: 1">Pay monthly</span>
-                    <span style="white-space: nowrap; font-variant-numeric: tabular-nums"><b style="font-weight: 600">{{plan.mo}}</b> / month</span>
+                    <span style="white-space: nowrap; font-variant-numeric: tabular-nums">{{plan.cMo}} credits / mo · <b style="font-weight: 600">{{plan.mo}}</b> / month</span>
                   </div>
                   <div style="height: 1px; background: var(--grey-3)"></div>
                   <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px">
                     <x-import component-from-global-scope="Broadcast.Radio" bare="{{yes}}" checked="{{annualOn}}" name="b-period" on-change="{{pickAnnual}}"></x-import>
                     <span style="flex: 1">Pay annually</span>
-                    <x-import component-from-global-scope="Broadcast.Tag" tone="green">+{{plan.bonusYr}} bonus credits</x-import>
-                    <span style="white-space: nowrap; font-variant-numeric: tabular-nums"><b style="font-weight: 600">{{plan.mo}}</b> / month</span>
+                    <x-import component-from-global-scope="Broadcast.Tag" tone="green">+20% credits</x-import>
+                    <span style="white-space: nowrap; font-variant-numeric: tabular-nums">{{plan.totalYr}} credits / yr · <b style="font-weight: 600">{{plan.yr}}</b> / year</span>
                   </div>
                 </div>
               </x-import>
@@ -159,11 +154,12 @@ button{font-family:inherit}
               <span style="font-size: 16px; line-height: 20px; font-weight: 500">Details</span>
               <div style="padding: 16px 0; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--grey-3); font-size: 14px; line-height: 20px">
                 <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Plan</span><span style="text-align: right">{{plan.name}}</span></div>
-                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Plan credits</span><span style="font-variant-numeric: tabular-nums">{{plan.base}}</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Plan credits</span><span style="font-variant-numeric: tabular-nums">{{plan.cMo}} / mo</span></div>
                 <sc-if value="{{annualOn}}" hint-placeholder-val="{{ true }}">
-                  <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Bonus credits (20%)</span><span style="font-variant-numeric: tabular-nums; color: var(--success-1); font-weight: 600">+{{plan.bonusYr}}</span></div>
+                  <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Bonus (20%)</span><span style="font-variant-numeric: tabular-nums; color: var(--success-1); font-weight: 600">+{{plan.bonusMo}} / mo</span></div>
                   <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Credits / year</span><span style="font-variant-numeric: tabular-nums">{{plan.totalYr}}</span></div>
                 </sc-if>
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: var(--grey-1)">Per credit</span><span style="font-variant-numeric: tabular-nums">{{plan.rate}}</span></div>
               </div>
               <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 600"><span>Total</span><span style="font-variant-numeric: tabular-nums">{{plan.total}}</span></div>
               <span style="margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--grey-1); text-align: right">+ applicable taxes</span>
@@ -189,7 +185,7 @@ button{font-family:inherit}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"option":{"editor":"enum","options":["A","B"],"default":"A"},"oldPriceCustomer":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":940}}'>
+<script type="text/x-dc" data-dc-script data-props='{"oldPriceCustomer":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":940}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -199,7 +195,6 @@ class Component extends DCLogic {
     const s = this.state;
     const R = window.React, B = window.Broadcast;
     const icon = (name) => (R && B && B.Icon) ? R.createElement(B.Icon, { name }) : null;
-    const OPT = this.props.option ?? 'A';
     const old = this.props.oldPriceCustomer ?? true;
     // Bonus model (CWR-4846): annual = 12 x monthly, credits x 1.2. Monthly prices as live since Dec 1 (CWR-4775).
     const P = [
@@ -219,11 +214,18 @@ class Component extends DCLogic {
     const NAV = [['Broadcasts', 'broadcasts-20'], ['Campaigns', 'campaigns-20'], ['Contacts', 'contacts-20'], ['Inbox', 'chat-20'], ['Billing & usage', 'billing-usage-20'], ['Settings', 'settings-20']];
     const next = new Date(); next.setFullYear(next.getFullYear() + (annual ? 1 : 0)); if (!annual) next.setMonth(next.getMonth() + 1);
     const renew = next.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    // Per credit (Chris, Dec 9 product review): monthly = price / credits; annual = effective price, year price / credits a year with the bonus.
+    const kc = (n) => n >= 1000 ? (Math.round(n / 100) / 10) + 'K' : String(n); // card headline: 1K, 2.5K, 12K
+    // Per credit from the 2026 pricing table (Chris): [NEW per plan credit, annual per credit, bonus included]
+    const EXTRA = { 500: '6.7', 1000: '5.6', 2500: '5.5', 5000: '4.1', 7500: '4.0', 10000: '3.9', 15000: '3.7', 20000: '3.4', 25000: '3.2', 50000: '3.0' }; // NEW Extra credit, as in the table
+    const RATE = { 500: ['5.8', '4.8'], 1000: ['4.9', '4.1'], 2500: ['4.8', '4.0'], 5000: ['3.6', '3.0'], 7500: ['3.45', '2.9'], 10000: ['3.39', '2.8'], 15000: ['3.19', '2.7'], 20000: ['3.0', '2.5'], 25000: ['2.8', '2.3'], 50000: ['2.6', '2.2'] }; // written exactly as in the table
+    const rc = (v) => v + '¢';
+    const rateMo = rc(RATE[p.c][0]), rateYr = rc(RATE[p.c][1]);
     const card = s.payg
-      ? { price: '$49', unit: '/ year', billed: 'account fee, billed annually', credits: 'Buy credits as you need them', isBonus: false, notBonus: true, hint: '9¢ per credit' }
+      ? { big: '9¢', bigUnit: 'per credit', price: '$49', per: '/ year account fee', rate: '', rateLabel: 'Buy credits as you need them', was: '', wasDisplay: 'none', rateColor: 'inherit', extra: '', extraDisplay: 'none', isBonus: false, notBonus: false, hint: '' }
       : annual
-        ? { price: '$' + num(p.mo), unit: '/ mo', billed: 'billed annually', credits: 'for ' + num(totalYr) + ' credits / year', isBonus: true, notBonus: false, bonusLine: num(baseYr) + ' + ' + num(bonusYr) + ' bonus credits', bonus: num(bonusYr), worth: usdC(Math.round(p.mo * 240) / 100) }
-        : { price: '$' + num(p.mo), unit: '/ mo', billed: 'billed monthly', credits: 'for ' + num(p.c) + ' credits / month', isBonus: false, notBonus: true, hint: 'Pay annually and get ' + num(bonusYr) + ' bonus credits a year' };
+        ? { big: kc(totalYr), bigUnit: 'credits / yr', bonusYr: num(bonusYr), price: '$' + num(yr), per: '/ year', rate: rateYr, rateLabel: 'effective per plan credit', extra: rc(EXTRA[p.c]), extraDisplay: 'block', was: rateMo, wasDisplay: 'inline', rateColor: 'var(--success-1)', isBonus: true, notBonus: false }
+        : { big: kc(p.c), bigUnit: 'credits / mo', price: '$' + num(p.mo), per: '/ month', rate: rateMo, rateLabel: 'per plan credit', extra: rc(EXTRA[p.c]), extraDisplay: 'block', was: '', wasDisplay: 'none', rateColor: 'var(--text-main)', isBonus: false, notBonus: true, hint: 'Get ' + kc(bonusYr) + ' bonus credits / yr with annual' };
     return {
       yes: true,
       nav: NAV.map(([l, i]) => ({ label: l, icon: icon(i), active: l === 'Billing & usage' })),
@@ -232,15 +234,15 @@ class Component extends DCLogic {
       isDoneShown: s.done,
       steps: { items: ['Choose Plan', 'Payment'], current: s.step === 'choose' ? 1 : 2 },
       showKeepAlert: old,
-      alertText: OPT === 'B'
-        ? 'Changing plan moves you to the new prices. Annual plans come with 20% bonus credits.'
-        : 'Changing plan moves you to the new prices. To keep today’s price, switch to annual before Dec 31.',
-      alertLink: OPT === 'B' ? 'See your offer' : 'Keep my pricing',
-      alertHref: OPT === 'B' ? 'Bonus2Offer.dc.html' : 'Bonus1Keep.dc.html',
+      alertText: 'Changing plan moves you to the new prices. To keep today’s price, switch to annual before Dec 31.',
+      alertLink: 'Keep my pricing',
+      alertHref: 'Bonus1Keep.dc.html',
       sliderLabel: 'How many messages will you send per ' + (annual ? 'year' : 'month') + '?',
+      cardBorder: annual && !s.payg ? '2px solid var(--main)' : '1px solid var(--grey-3)',
+      cardPad: annual && !s.payg ? '23px 19px' : '24px 20px',
       paygBtn: (R && B) ? R.createElement(B.Button, { variant: 'ghost', size: 'xsmall', onClick: () => this.setState({ payg: true }) }, 'Pay As You Go') : 'Pay As You Go',
       idx: s.idx,
-      ticks: P.map((t) => short(annual ? t.c * 12 : t.c)),
+      ticks: P.map((t) => short(annual ? t.c * 12 : t.c)), // annual: yearly plan credits (x12), as in the live UI
       isPayg: s.payg, notPayg: !s.payg,
       mPressed: annual ? 'false' : 'true', aPressed: annual ? 'true' : 'false',
       mBg: annual ? off.bg : on.bg, mFg: annual ? off.fg : on.fg, mSh: annual ? off.sh : on.sh,
@@ -250,13 +252,14 @@ class Component extends DCLogic {
       contLabel: isCurrent ? 'Current' : 'Continue',
       monthlyOn: !annual, annualOn: annual,
       plan: {
-        mo: '$' + num(p.mo),
-        name: annual ? 'Annual ' + num(baseYr) : 'Monthly ' + num(p.c),
-        base: annual ? num(baseYr) + ' / year' : num(p.c) + ' / month',
-        bonusYr: num(bonusYr), totalYr: num(totalYr),
+        mo: '$' + num(p.mo), yr: '$' + num(yr),
+        cMo: num(p.c), cMoBonus: num(p.c * 1.2), bonusMo: num(p.c * 0.2),
+        name: annual ? 'Annual ' + num(p.c) + ' + 20%' : 'Monthly ' + num(p.c),
+        totalYr: num(totalYr),
+        rate: annual ? rateYr : rateMo,
         total: usdC(annual ? yr : p.mo),
-        title: annual ? 'Annual ' + num(baseYr) + ' + 20% bonus' : 'Monthly ' + num(p.c),
-        totalLine: annual ? num(totalYr) + ' credits a year for $' + num(yr) + ' / year, renews ' + renew : num(p.c) + ' credits a month for $' + num(p.mo) + ' / month, renews ' + renew
+        title: annual ? 'Annual ' + num(p.c) + ' + 20% bonus' : 'Monthly ' + num(p.c),
+        totalLine: annual ? num(p.c * 1.2) + ' credits a month (' + num(p.c) + ' + ' + num(p.c * 0.2) + ' bonus) for $' + num(yr) + ' / year, renews ' + renew : num(p.c) + ' credits a month for $' + num(p.mo) + ' / month, renews ' + renew
       },
       slide: (i) => this.setState({ idx: Number(i), payg: false }),
       pickMonthly: () => this.setState({ period: 'month' }),

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Keep your current pricing — Option A</title>
+<title>Keep your current pricing — new-price card with the bonus annual</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/broadcast/tokens.css">
 <link rel="stylesheet" href="ds/broadcast/components/bundle.css">
@@ -93,11 +93,13 @@ button{font-family:inherit}
             <div style="border: 1px solid var(--grey-3); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
               <div style="display: flex; align-items: center; gap: 8px; padding: 6px 0">
                 <span style="font-size: 14px; line-height: 20px">{{keep.label}}</span>
-                <x-import component-from-global-scope="Broadcast.Tag" tone="green">Best value</x-import>
               </div>
-              <div style="margin-top: 24px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{keep.mo}}<span style="font-size: 16px; font-weight: 400; color: var(--grey-1)"> / mo</span></div>
-              <div style="font-size: 12px; line-height: 16px; color: var(--grey-1)">billed annually</div>
-              <div style="margin-top: 16px; font-size: 16px; line-height: 20px">for {{keep.credits}} credits / year</div>
+              <div style="margin-top: 24px; display: flex; align-items: baseline; justify-content: center; gap: 8px">
+                <span style="font-size: 56px; line-height: 64px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{keep.big}}</span>
+                <span style="font-size: 18px; line-height: 24px; color: var(--grey-1)">credits / yr</span>
+              </div>
+              <div style="font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums"><b style="font-weight: 600">{{keep.price}}</b> {{keep.per}}</div>
+              <div style="font-size: 13px; line-height: 18px; color: var(--grey-1); font-variant-numeric: tabular-nums"><s style="display: {{keep.wasDisplay}}; margin-right: 4px; color: var(--grey-2)">{{keep.was}}</s><b style="font-weight: 600; color: {{keep.rateColor}}">{{keep.rate}}</b> {{keep.rateLabel}}</div>
               <div style="margin-top: 12px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px">
                 <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true" style="color: var(--success-1)"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 Price locked for the next 12 months
@@ -108,29 +110,21 @@ button{font-family:inherit}
               </div>
             </div>
             <div style="border: 2px solid var(--main); border-radius: var(--radius-lg); padding: 19px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; position: relative">
-              <span style="position: absolute; top: -11px; right: 16px; padding: 2px 8px; border-radius: var(--radius-sm); background: var(--main); color: var(--white); font-size: 11px; line-height: 16px; font-weight: 600">Changed in Option A</span>
+              <span style="position: absolute; top: -11px; right: 16px; padding: 2px 8px; border-radius: var(--radius-sm); background: var(--main); color: var(--white); font-size: 11px; line-height: 16px; font-weight: 600">Changed</span>
               <div role="group" aria-label="Billing period" style="display: inline-flex; padding: 3px; border-radius: var(--radius-md); background: var(--grey-4); gap: 2px">
                 <button aria-pressed="{{mPressed}}" onClick="{{pickMonthly}}" style="padding: 6px 12px; border: 0; border-radius: var(--radius-control); font-size: 14px; background: {{mBg}}; color: {{mFg}}; box-shadow: {{mSh}}; cursor: pointer">Monthly</button>
-                <button aria-pressed="{{aPressed}}" onClick="{{pickAnnual}}" style="padding: 6px 12px; border: 0; border-radius: var(--radius-control); font-size: 14px; background: {{aBg}}; color: {{aFg}}; box-shadow: {{aSh}}; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">Annually <span style="font-size: 10px; font-weight: 600; color: var(--success-1); background: var(--success-3); padding: 1px 4px; border-radius: var(--radius-sm)">+20% credits</span></button>
+                <button aria-pressed="{{aPressed}}" onClick="{{pickAnnual}}" style="padding: 6px 12px; border: 0; border-radius: var(--radius-control); font-size: 14px; background: {{aBg}}; color: {{aFg}}; box-shadow: {{aSh}}; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">Annually <span style="font-size: 11px; line-height: 16px; font-weight: 600; color: var(--success-1); background: var(--success-3); padding: 1px 6px; border-radius: var(--radius-sm)">Get 20% More Credits!</span></button>
               </div>
-              <div style="margin-top: 24px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{nw.mo}}<span style="font-size: 16px; font-weight: 400; color: var(--grey-1)"> / mo</span></div>
-              <div style="font-size: 12px; line-height: 16px; color: var(--grey-1)">{{nw.billed}}</div>
-              <div style="margin-top: 16px; font-size: 16px; line-height: 20px">{{nw.credits}}</div>
+              <div style="margin-top: 24px; display: flex; align-items: baseline; justify-content: center; gap: 8px">
+                <span style="font-size: 56px; line-height: 64px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">{{nw.big}}</span>
+                <span style="font-size: 18px; line-height: 24px; color: var(--grey-1)">{{nw.unit}}</span>
+              </div>
+              <div style="font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums"><b style="font-weight: 600">{{nw.price}}</b> {{nw.per}}</div>
+              <div style="font-size: 13px; line-height: 18px; color: var(--grey-1); font-variant-numeric: tabular-nums"><s style="display: {{nw.wasDisplay}}; margin-right: 4px; color: var(--grey-2)">{{nw.was}}</s><b style="font-weight: 600; color: {{nw.rateColor}}">{{nw.rate}}</b> {{nw.rateLabel}}</div>
               <sc-if value="{{nw.isBonus}}" hint-placeholder-val="{{ true }}">
-                <div style="align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 4px">
-                <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--success-1)">{{nw.bonusLine}}</div>
-                <div style="margin-top: 16px; align-self: stretch; padding: 10px 12px; border-radius: var(--radius-md); background: var(--success-3); display: flex; align-items: center; gap: 10px; text-align: left">
-                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; color: var(--success-1)"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.5S10 9 12 9zm0 0c1.5-3.5 6-4 6-1.5S14 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
-                  <div style="display: flex; flex-direction: column">
-                    <span style="font-size: 14px; line-height: 20px; font-weight: 600; color: var(--success-1)">{{nw.bonus}} credits free</span>
-                    <span style="font-size: 12px; line-height: 16px; color: var(--text-main)">Worth {{nw.worth}} at the monthly price</span>
-                  </div>
-                </div>
-                </div>
+                <span style="margin-top: 12px; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--success-3); color: var(--success-1); font-size: 13px; line-height: 18px; font-weight: 500">{{nw.bonusYr}} bonus credits</span>
               </sc-if>
-              <div style="margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; line-height: 20px">
-                <span style="display: inline-flex; align-items: center; gap: 4px"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true" style="color: var(--grey-2)"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>New Broadcast pricing</span>
-              </div>
+              <div style="margin-top: {{nw.npTop}}; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true" style="color: var(--grey-2)"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>New Broadcast pricing</div>
               <div style="align-self: stretch; display: flex; flex-direction: column; margin-top: auto; padding-top: 24px">
                 <x-import component-from-global-scope="Broadcast.Button" variant="secondary" full-width="{{yes}}" on-click="{{switchNew}}">Switch to new price</x-import>
               </div>
@@ -309,6 +303,11 @@ class Component extends DCLogic {
     const icon = (name) => (R && B && B.Icon) ? R.createElement(B.Icon, { name }) : null;
     const num = (n) => n.toLocaleString('en-US');
     const usd = (n) => '$' + n.toLocaleString('en-US');
+    const kc = (n) => n >= 1000 ? (Math.round(n / 100) / 10) + 'K' : String(n); // card headline: 1K, 2.5K, 12K
+    // Per credit from the 2026 pricing table (Chris): [NEW per plan credit, annual per credit, bonus included]
+    const RATE = { 500: ['5.8', '4.8'], 1000: ['4.9', '4.1'], 2500: ['4.8', '4.0'], 5000: ['3.6', '3.0'], 7500: ['3.45', '2.9'], 10000: ['3.39', '2.8'], 15000: ['3.19', '2.7'], 20000: ['3.0', '2.5'], 25000: ['2.8', '2.3'], 50000: ['2.6', '2.2'] }; // written exactly as in the table
+    const rc = (v) => v + '¢';
+    const cents = (n) => String(Math.round(n * 10000) / 100) + '¢'; // dynamic decimals: 4.2¢, 3.45¢
     const usdC = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     let ms = Math.max(0, Date.UTC(2027, 0, 1, 7, 59, 0) - s.now);
     const D = 864e5, d = Math.floor(ms / D); ms -= d * D;
@@ -343,10 +342,11 @@ class Component extends DCLogic {
       isOffer: s.step === 'offer', isCompare: s.step === 'compare', isPayment: s.step === 'payment', isDone: s.step === 'done', isNewPay: s.step === 'newPay', isNewDone: s.step === 'newDone',
       retiring: c === 250, notRetiring: c !== 250,
       cd: { d: d, h: pad(h), m: pad(m), s: pad(Math.floor(ms / 1e3)) },
-      keep: { label: kind === 'yr' ? 'Renew at today\u2019s price' : 'Keep today\u2019s price', mo: usd(Math.round(k.yr / 12)), yr: usd(k.yr), credits: num(tier * 12) },
+      // Credits first, then the price for the period, then per credit (effective per credit on the bonus annual): Chris, Dec 9 product review.
+      keep: { label: kind === 'yr' ? 'Renew at today\u2019s price' : 'Keep today\u2019s price', big: kc(tier * 12), price: usd(k.yr), per: '/ year', rate: cents(k.yr / (tier * 12)), rateLabel: 'per credit', was: '', wasDisplay: 'none', rateColor: 'var(--text-main)' },
       nw: annual
-        ? { mo: usd(nmo), billed: 'billed annually', credits: 'for ' + num(tier * 12 * 1.2) + ' credits / year', isBonus: true, bonusLine: num(tier * 12) + ' + ' + num(tier * 12 * 0.2) + ' bonus credits', bonus: num(tier * 12 * 0.2), worth: usdC(Math.round(nmo * 240) / 100) }
-        : { mo: usd(nmo), billed: 'billed monthly', credits: 'for ' + num(tier) + ' credits / mo', isBonus: false },
+        ? { big: kc(tier * 12 * 1.2), unit: 'credits / yr', bonusYr: num(tier * 12 * 0.2), price: usd(nmo * 12), per: '/ year', rate: rc(RATE[tier][1]), rateLabel: 'effective per plan credit', was: rc(RATE[tier][0]), wasDisplay: 'inline', rateColor: 'var(--success-1)', isBonus: true, notBonus: false, npTop: '8px' }
+        : { big: kc(tier), unit: 'credits / mo', price: usd(nmo), per: '/ month', rate: rc(RATE[tier][0]), rateLabel: 'per plan credit', was: '', wasDisplay: 'none', rateColor: 'var(--text-main)', isBonus: false, notBonus: true, npTop: '12px' },
       footer: kind === 'yr' ? 'No choice by your renewal? We\u2019ll renew you at ' + usd(nmo * 12) + ' / year with ' + num(tier * 12 * 1.2) + ' credits.' : 'No choice by December 31, 2026? We\u2019ll switch you to ' + usd(nmo) + ' / mo automatically.',
       mPressed: annual ? 'false' : 'true', aPressed: annual ? 'true' : 'false',
       mBg: annual ? off.bg : on.bg, mFg: annual ? off.fg : on.fg, mSh: annual ? off.sh : on.sh,

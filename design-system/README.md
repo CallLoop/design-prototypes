@@ -13,7 +13,7 @@ The local copy of the Call Loop design system, synced read-only from Figma, plus
 | 07 | [Broadcast MCP](prototypes/broadcast-mcp.md) | Connect an AI app: settings, sign-in, per-area permissions, in-chat send preview (CWR-4668, CWR-4701) |
 | 08 | [Twilio Messaging Service](prototypes/twilio-messaging-service.md) | Required Messaging Service selector when buying a number through Twilio (CWR-4778) |
 | 09 | [New pricing](prototypes/new-pricing.md) | Keep-your-pricing announcement, Upgrade plan on the new plan lines, Buy credits packs per plan (CWR-4775) |
-| 14 | [Annual bonus credits](prototypes/annual-bonus.md) | Upcoming change: annual = 12× monthly + 20% bonus credits in Upgrade plan; Option A keeps current price vs Option B bonus offer replaces it (CWR-4846) |
+| 14 | [Annual bonus credits](prototypes/annual-bonus.md) | Upcoming change: annual = 12× monthly + 20% bonus credits in Upgrade plan; customers can still keep their current price (Option A, chosen Dec 10); credits-first plan cards (CWR-4846) |
 
 Files:
 
