@@ -17,6 +17,7 @@ Each prototype is a single self-contained HTML file — no build step, no depend
 | Backup card | [backup-card/](https://callloop.github.io/design-prototypes/backup-card/) | 13 · Backup card (canvas) | Ask for a backup payment card and charge it when the primary card fails (CWR-4837). Exported from the design canvas |
 | Annual bonus credits | [annual-bonus/](https://callloop.github.io/design-prototypes/annual-bonus/) | [14 · Annual bonus credits](design-system/prototypes/annual-bonus.md) | Annual = 12× monthly + 20% bonus credits; Upgrade plan and Keep your current pricing, Option A (CWR-4846). Exported from the design canvas |
 | 2FA app setup key | [2fa-app-key/](https://callloop.github.io/design-prototypes/2fa-app-key/) | 15 · 2FA app setup key (canvas) | Setup key under the QR code in the authenticator app setup modal, with Copy, so the app can be added by pasting the key (1Password) instead of scanning (CWR-4867). Exported from the design canvas |
+| Business name match | [name-match/](https://callloop.github.io/design-prototypes/name-match/) | 16 · Business name match (canvas) | Blue info banners on toll-free Business/Contact info, 10DLC Brand/Brand contact info and business profile Business info: business name, website and email must match, or match the DBA (CWR-4899). Exported from the design canvas |
 
 ## Design system
 
